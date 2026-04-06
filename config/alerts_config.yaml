@@ -1,0 +1,27 @@
+# alerts_config.yaml
+# Alert and notification settings
+
+alerts:
+  email:
+    enabled: false
+    smtp_server: "smtp.example.com"
+    port: 587
+    sender_email: "noreply@selfetl.ai"
+    recipients:
+      - "supervisor@example.edu"
+    use_tls: true
+
+  discord:
+    enabled: true
+    webhook_url: "https://discord.com/api/webhooks/..."
+
+  ui_notifications:
+    enabled: true
+    popup_on_anomaly: true
+    popup_on_schema_drift: true
+    popup_on_compliance_violation: true
+
+  logging_levels:
+    dashboard: "INFO"
+    agent_logs: "DEBUG"
+    orchestrator: "INFO"

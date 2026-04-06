@@ -1,0 +1,19 @@
+# project.yaml
+# Thesis and system identity configuration
+
+project:
+  name: "AI-Driven Self-Healing ETL Pipelines for Scalable Data Processing"
+  course: "Applied Data Science and Analytics"
+  university: "SRH Hochschule Heidelberg"
+  student: "Praneet Patnaik"
+  student_id: "11038011"
+  email: "11038011@stud.hochschule-heidelberg.de"
+  supervisors:
+    - "Prof. Mehrdad Jalali"
+    - "Dr. Sina"
+  submission_date: "2025-03-25"
+  version: "1.0.0"
+  repo: "https://github.com/Praneet420/self-healing-etl"
+  documentation: "./docs/"
+  license: "MIT"
+  default_mode: "development"

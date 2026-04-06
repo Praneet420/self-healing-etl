@@ -1,0 +1,1472 @@
+Id,PostTypeId,AcceptedAnswerId,CreationDate,Score,ViewCount,Body,OwnerUserId,OwnerDisplayName,LastEditorUserId,LastEditorDisplayName,LastEditDate,LastActivityDate,Title,Tags,AnswerCount,CommentCount,FavoriteCount,ContentLicense,ParentId,CommunityOwnedDate,ClosedDate
+38779,1,40472,2008-09-02T03:41:06.880,6,6282,"<p>I have a wcf application hosted in a windows service running a local windows account. Do I need to set an SPN for this account? If so, what's the protocol the SPN needs to be set under? I know how to do this for services over HTTP, but have never done it for net.tcp.</p>
+",781,Esteban,1116,John Nolan,2008-09-02T08:49:19.323,2013-06-24T17:03:55.833,What SPN do I need to set for a net.tcp service?,|wcf|security|spn|,2,0,0,CC BY-SA 2.5,,,
+38781,2,,2008-09-02T03:44:26.013,3,,"<p>Agda 2: Functional, dependently typed.</p>
+
+<pre><code>data Nat = zero | suc (m::Nat)
+
+add (m::Nat) (n::Nat) :: Nat
+ = case m of
+     (zero ) -&gt; n
+     (suc p) -&gt; suc (add p n)
+
+mul (m::Nat) (n::Nat)::Nat
+   = case m of
+      (zero ) -&gt; zero
+      (suc p) -&gt; add n (mul p n)
+
+factorial (n::Nat)::Nat 
+ = case n of
+    (zero ) -&gt; suc zero
+    (suc p) -&gt; mul n (factorial p)
+</code></pre>
+",3434,,3434,Apocalisp,2008-09-18T22:09:07.470,2008-09-18T22:09:07.470,,,,0,,CC BY-SA 2.5,23930,2008-09-19T07:14:59.840,
+38784,1,41285,2008-09-02T03:49:17.920,7,3474,"<p>I use <strong>Delphi</strong> for many years, and although I have now moved on to Visual Studio I still fondly remember numbered bookmarks (<kbd>CTRL</kbd>+<kbd>K</kbd>+<kbd>1</kbd> to set bookmark 1, <kbd>CTRL</kbd>+<kbd>Q</kbd>+<kbd>1</kbd> to goto bookmark 1).</p>
+
+<p>Is there a <strong>Visual Studio</strong> equivalent? I'm find the dumb bookmarks in VS a chore after Delphi. I want to bookmark then return to a specific place in the file.</p>
+",4149,,4779472,,2015-06-27T14:21:16.453,2021-11-25T10:14:44.487,Visual Studio equivalent to Delphi bookmarks,|visual-studio|delphi|brief-bookmarks|,8,1,0,CC BY-SA 3.0,,,
+38785,2,,2008-09-02T03:54:14.587,4,,"<p><kbd>Ctrl</kbd> <kbd>K</kbd> + <kbd>Ctrl</kbd> <kbd>K</kbd> - Add/Remove Bookmark on Line<br />
+<kbd>Ctrl</kbd> <kbd>K</kbd> + <kbd>Ctrl</kbd> <kbd>N</kbd> - Go to Next Bookmark<br />
+<kbd>Ctrl</kbd> <kbd>K</kbd> + <kbd>Ctrl</kbd> <kbd>P</kbd> - Go to Previous Bookmark</p>
+<p>There are other options as well. Look under Edit-&gt;Bookmarks menu,</p>
+",380,Vaibhav,9454010,,2021-06-15T02:11:14.180,2021-06-15T02:11:14.180,,,,1,,CC BY-SA 4.0,38784,,
+38787,2,,2008-09-02T03:58:41.830,3,,"<p>MPP does have its own object model that can be used to access data in it. The info should be available here: <a href=""http://msdn.microsoft.com/en-us/office/aa905469.aspx"" rel=""nofollow noreferrer"">http://msdn.microsoft.com/en-us/office/aa905469.aspx</a></p>
+",380,Vaibhav,,,,2008-09-02T03:58:41.830,,,,0,,CC BY-SA 2.5,38769,,
+38789,1,38792,2008-09-02T03:59:44.417,4,4406,"<p>I have a <code>web-service</code> that I will be deploying to dev, staging and production. Along with this will be an <strong>ASP.net</strong> application that will be deploying separately but also in those three stages. </p>
+
+<p>What is the most pragmatic way to change the following line in the web-service to match the current environment?</p>
+
+<pre><code>[WebService(Namespace = ""http://dev.mycompany.com/MyAppsWebService"")]
+[WebService(Namespace = ""http://stage.mycompany.com/MyAppsWebService"")]
+[WebService(Namespace = ""http://mycompany.com/MyAppsWebService"")]
+</code></pre>
+",3149,Kevin Lamb,5423108,,2017-07-04T08:48:45.030,2017-07-04T08:48:45.030,Web Service Namespace Dynamic Naming,|c#|asp.net|web-services|,1,0,,CC BY-SA 3.0,,,
+38791,1,38793,2008-09-02T04:01:09.827,4,2483,"<p>Which Database table Schema is more efficient and why?</p>
+
+<pre><code>""Users (UserID, UserName, CompamyId)""
+""Companies (CompamyId, CompanyName)""
+</code></pre>
+
+<p>OR</p>
+
+<pre><code>""Users (UserID, UserName)""
+""Companies (CompamyId, CompanyName)""
+""UserCompanies (UserID, CompamyId)""
+</code></pre>
+
+<p>Given the fact that user and company have one-to-one relation.</p>
+",191,Ramesh Soni,,,,2008-09-17T13:44:01.717,Which database table Schema is more efficient?,|database-design|,6,1,,CC BY-SA 2.5,,,
+38792,2,,2008-09-02T04:02:40.307,2,,"<p>Your webservice object has a ""URL"" property on it which can be set via the web.config file. There's a config file that gets created when you add the web reference to your application that you should copy the contents of to your web.config or app.config file. You can then deploy the config file and not have to manage any code changes to accomodate the change in url.</p>
+",493,lomaxx,,,,2008-09-02T04:02:40.307,,,,0,,CC BY-SA 2.5,38789,,
+38793,2,,2008-09-02T04:05:56.213,6,,"<p>For sure, the earlier one is more efficient given that constraint. For getting the same information, you will have less number of joins in your queries.</p>
+",380,Vaibhav,,,,2008-09-02T04:05:56.213,,,,0,,CC BY-SA 2.5,38791,,
+38795,2,,2008-09-02T04:06:47.520,7,,"<p>well that's a bit of an open ended question and depends on your business rules. The first option you have only allows one company to be mapped to one user. you're defining a many-to-one relationship.</p>
+
+<p>The second schema defines a many-to-many relationship which allows multiple users to be mapped to multiple companies. </p>
+
+<p>They solve different problems and depending on what you're trying to solve will determine what schema you should use.</p>
+
+<p>Strictly speaking from a ""transactions"" point of view, the first schema will be quicker because you only have to commit one row for a user object to be associated to a company and to retrieve the company that your user works for requires only one join, however the second solution will scale better if your business requirements change and require you to have multiple companies assigend to a user.</p>
+",493,lomaxx,493,lomaxx,2008-09-02T04:11:59.990,2008-09-02T04:11:59.990,,,,0,,CC BY-SA 2.5,38791,,
+38796,2,,2008-09-02T04:06:59.267,1,,"<p>As always it depends. I would personally go with answer number one since it would have less joins and would be easier to maintain. Less joins should mean that it requires less table and index scans.</p>
+
+<pre><code>SELECT userid, username, companyid, companyname
+FROM companies c, users u
+WHERE userid = companyid
+</code></pre>
+
+<p>Is much better than...</p>
+
+<pre><code>SELECT userid, username, companyid, companyname
+FROM companies c, users u, usercompanies uc
+WHERE u.userid = uc.userid
+AND c.companyid = uc.companyid
+</code></pre>
+",3149,Kevin Lamb,,,,2008-09-02T04:06:59.267,,,,0,,CC BY-SA 2.5,38791,,
+38798,2,,2008-09-02T04:08:55.237,0,,"<p>I think you mean ""many to one"" when it comes to users and companies - unless you plan on having a unique company for each user.</p>
+
+<p>To answer your question, go with the first approach. One less table to store reduces space and will make your queries use less JOIN commands. Also, and more importantly, it correctly matches your desired input. The database schema should describe the format for all valid data - if it fits the format it should be considered valid. Since a user can only have one company it's possible to have incorrect data in your database if you use the second schema.</p>
+",658,Kyle,,,,2008-09-02T04:08:55.237,,,,0,,CC BY-SA 2.5,38791,,
+38799,2,,2008-09-02T04:09:57.857,1,,"<p>The two schemas cannot be compared, as they have different relationships, you should proablly look at what the spec is for the tables and then work out which one fits the relationship needed.</p>
+
+<p>The first one implies that a User can only be a member of <em>one</em> company (a belongs_to relationship). Whereas the second schema implies that a User can be a member of many companies (a has_many relationship)</p>
+
+<p>If you are looking for a schema that can (or will later) support a has_many relationship then you want to go with the second one. For the reason compare:</p>
+
+<pre>
+//select all users in company x with schema 1
+select username, companyname from companies
+inner join users on users.companyid = companies.companyid
+where companies.companyid = __some_id__;
+</pre>
+
+<p>and</p>
+
+<pre>
+//select all users in company x with schema 2
+select username, companyname from companies
+inner join usercompanies on usercompanies.companyid = companies.companyid
+inner join users on usercompanies.userid = users.userid
+where companies.companyid = __some_id__;
+</pre>
+
+<p>You have an extra join on the select table. If you only want the belongs_to relationship then the second query does more work than it should - and so makes it less efficient.</p>
+",716,roo,,,,2008-09-02T04:09:57.857,,,,0,,CC BY-SA 2.5,38791,,
+38801,1,48298,2008-09-02T04:10:50.413,48,28274,"<p>What are the ways that you use to model and retrieve hierarchical info in a database? </p>
+",2027,realcals,116,,2016-09-30T04:37:20.277,2017-10-19T06:49:29.500,SQL - How to store and navigate hierarchies?,|sql|sql-server|oracle|database-design|hierarchy|,9,0,0,CC BY-SA 3.0,,,
+38802,2,,2008-09-02T04:12:00.427,2,,"<p>Follow <a href=""http://pear.php.net/manual/en/package.database.db-dataobject.intro-purpose.php"" rel=""nofollow noreferrer"">this link</a> to read what DB_DO is. In a nutshell, it doesn't implement a specific pattern, it just aims to provide a common interface. The idea is to not rebuild the same basic code in each project.</p>
+
+<p>As for an ORM, I'd recommend <a href=""http://phpdoctrine.org/"" rel=""nofollow noreferrer"">Doctrine</a>. It implements ActiveRecord.</p>
+",2859,Till,,,,2008-09-02T04:12:00.427,,,,0,,CC BY-SA 2.5,38763,,
+38804,2,,2008-09-02T04:13:52.463,11,,"<p>What's the best way to represent a hierachy in a SQL database?  A generic, portable technique?</p>
+
+<p>Let's assume the hierachy is mostly read, but isn't completely static.  Let's say it's a family tree.</p>
+
+<p>Here's how not to do it:</p>
+
+<pre><code>create table person (
+person_id integer autoincrement primary key,
+name      varchar(255) not null,
+dob       date,
+mother    integer,
+father    integer
+);
+</code></pre>
+
+<p>And inserting data like this:  </p>
+
+<pre><code>person_id   name      dob       mother father  
+1           Pops      1900/1/1   null   null  
+2           Grandma   1903/2/4   null   null  
+3           Dad       1925/4/2   2      1  
+4           Uncle Kev 1927/3/3   2      1
+5           Cuz Dave  1953/7/8   null   4
+6           Billy     1954/8/1   null   3
+</code></pre>
+
+<p>Instead, split your nodes and your relationships into two tables.</p>
+
+<pre><code>create table person (
+person_id integer autoincrement primary key,
+name      varchar(255) not null,
+dob       date
+);
+
+create table ancestor (
+ancestor_id   integer,
+descendant_id integer,
+distance      integer
+);
+</code></pre>
+
+<p>Data is created like this:</p>
+
+<pre><code>person_id   name      dob       
+1           Pops      1900/1/1  
+2           Grandma   1903/2/4   
+3           Dad       1925/4/2   
+4           Uncle Kev 1927/3/3
+5           Cuz Dave  1953/7/8   
+6           Billy     1954/8/1   
+
+ancestor_id  descendant_id  distance
+1            1              0
+2            2              0
+3            3              0
+4            4              0
+5            5              0
+6            6              0
+1            3              1
+2            3              1
+1            4              1
+2            4              1
+1            5              2
+2            5              2
+4            5              1
+1            6              2
+2            6              2
+3            6              1
+</code></pre>
+
+<p>you can now run arbitary queries that don't involve joining the table back on itself, which would happen if you have the heirachy relationship in the same row as the node.</p>
+
+<p>Who has grandparents?</p>
+
+<pre><code>select * from person where person_id in 
+    (select descendant_id from ancestor where distance=2);
+</code></pre>
+
+<p>All your descendants:</p>
+
+<pre><code>select * from person where person_id in 
+    (select descendant_id from ancestor 
+    where ancestor_id=1 and distance&gt;0);
+</code></pre>
+
+<p>Who are uncles? </p>
+
+<pre><code>select decendant_id uncle from ancestor 
+    where distance=1 and ancestor_id in 
+    (select ancestor_id from ancestor 
+        where distance=2 and not exists
+        (select ancestor_id from ancestor 
+        where distance=1 and ancestor_id=uncle)
+    )
+</code></pre>
+
+<p>You avoid all the problems of joining a table to itself via subqueries, a common limitation is 16 subsuqeries.</p>
+
+<p>Trouble is, maintaining the ancestor table is kind of hard - best done with a stored procedure.</p>
+",3166,Josh,3166,Josh,2008-09-02T05:01:56.453,2008-09-02T05:01:56.453,,,,2,,CC BY-SA 2.5,38801,,
+38806,2,,2008-09-02T04:15:42.693,4,,"<p>FYI: SQL Server 2008 introduces a new <a href=""http://msdn.microsoft.com/en-us/library/bb677290.aspx"" rel=""nofollow noreferrer"">HierarchyID</a> data type for this sort of situation. Gives you control over where in the ""tree"" your row sits, horizontally as well as vertically.</p>
+",615,Matt Hamilton,,,,2008-09-02T04:15:42.693,,,,0,,CC BY-SA 2.5,38801,,
+38807,2,,2008-09-02T04:18:28.710,3,,"<p><strong>Oracle: SELECT ... START WITH ... CONNECT BY</strong></p>
+
+<p>Oracle has an extension to SELECT that allows easy tree-based retrieval.  Perhaps SQL Server has some similar extension?</p>
+
+<p>This query will traverse a table where the nesting relationship is stored in <strong>parent</strong> and <strong>child</strong> columns.</p>
+
+<pre><code>select * from my_table
+    start with parent = :TOP
+    connect by prior child = parent;
+</code></pre>
+
+<p><a href=""http://www.adp-gmbh.ch/ora/sql/connect_by.html"" rel=""nofollow noreferrer"">http://www.adp-gmbh.ch/ora/sql/connect_by.html</a></p>
+",116,Mark Harrison,116,Mark Harrison,2008-09-02T04:23:48.930,2008-09-02T04:23:48.930,,,,0,,CC BY-SA 2.5,38801,,
+38808,2,,2008-09-02T04:18:41.533,0,,"<p>If you're using SQL Server 2005 then <a href=""https://web.archive.org/web/20210927200924/http://www.4guysfromrolla.com/webtech/071906-1.shtml"" rel=""nofollow noreferrer"">this link</a> explains how to retrieve hierarchical data.</p>
+
+<p>Common Table Expressions (CTEs) can be your friends once you get comfortable using them.</p>
+",3742,Khaaaan,,,,2008-09-02T04:18:41.533,,,,1,,CC BY-SA 2.5,38801,,
+38809,2,,2008-09-02T04:23:34.610,0,,"<p>Graeme's suggestion of custom malloc/free is a good idea. See if you can characterize some pattern about the corruption to give you a handle to leverage.</p>
+
+<p>For example, if it is always in a block of the same size (say 64 bytes) then change your malloc/free pair to always allocate 64 byte chunks in their own page.  When you free a 64 byte chunk then set the memory protection bits on that page to prevent reads and wites (using VirtualQuery).  Then anyone attempting to access this memory will generate an exception rather than corrupting the heap.</p>
+
+<p>This does assume that the number of outstanding 64 byte chunks is only moderate or you have a lot of memory to burn in the box!</p>
+",3631,Rob Walker,,,,2008-09-02T04:23:34.610,,,,0,,CC BY-SA 2.5,1069,,
+38812,2,,2008-09-02T04:28:00.370,2,,"<blockquote>
+  <p>To me, a catch (Exception) clause should've captured any exception whatsoever. Is there any reason why it wouldn't?</p>
+</blockquote>
+
+<p>The only possibility I can think of is that something else is catching it before you and handling it in a way that appears to be an uncaught exception (e.g. exiting the process).</p>
+
+<blockquote>
+  <p>my try/catch block won't catch it and instead stops execution as an unhandled exception.</p>
+</blockquote>
+
+<p>You need to find what is causing the exit process.  It might be something other than an unhandled exception.
+You might try using the native debugger with a breakpoint set on ""{,,kernel32.dll}ExitProcess"".  Then use <a href=""http://msdn.microsoft.com/en-us/library/bb190764(VS.80).aspx"" rel=""nofollow noreferrer"">SOS</a> to determine what managed code is calling exit process.</p>
+",3892,Steve Steiner,,,,2008-09-02T04:28:00.370,,,,0,,CC BY-SA 2.5,36014,,
+38820,1,38829,2008-09-02T04:34:20.963,46,16483,"<p>Which class design is better and why?</p>
+
+<pre><code>public class User
+{
+    public String UserName;
+    public String Password;
+    public String FirstName;
+    public String LastName;
+}
+
+public class Employee : User
+{
+    public String EmployeeId;
+    public String EmployeeCode;
+    public String DepartmentId;
+}
+
+public class Member : User
+{
+    public String MemberId;
+    public String JoinDate;
+    public String ExpiryDate;
+}
+</code></pre>
+
+<p>OR</p>
+
+<pre><code>public class User
+{
+    public String UserId;
+    public String UserName;
+    public String Password;
+    public String FirstName;
+    public String LastName;
+}
+
+public class Employee
+{
+    public User UserInfo;
+    public String EmployeeId;
+    public String EmployeeCode;
+    public String DepartmentId;
+}
+
+public class Member
+{
+    public User UserInfo;
+    public String MemberId;
+    public String JoinDate;
+    public String ExpiryDate;
+}
+</code></pre>
+",191,Ramesh Soni,2928,Sander,2008-09-02T04:46:42.527,2014-08-21T19:59:28.500,Which class design is better?,|oop|class-design|,11,1,0,CC BY-SA 2.5,,,2014-08-21T16:45:21.880
+38822,1,49780,2008-09-02T04:36:54.623,4,4430,"<p>What is the best full text search alternative to Microsoft SQL?  (which works with MS SQL)</p>
+
+<p>I'm looking for something similar to <a href=""http://lucene.apache.org/java/docs/index.html"" rel=""nofollow noreferrer"">Lucene</a> and <a href=""http://incubator.apache.org/lucene.net/"" rel=""nofollow noreferrer"">Lucene.NET</a> but without the .NET and Java requirements. I would also like to find a solution that is usable in commercial applications.</p>
+",3153,Brian R. Bondy,5251104,Nigel Campbell,2017-11-28T17:23:13.287,2017-11-28T17:23:13.287,"Best full text search alternative to MS SQL, C++ solution",|c++|sql-server|full-text-search|lucene|lucene.net|,5,2,,CC BY-SA 3.0,,,
+38823,2,,2008-09-02T04:37:55.650,22,,"<p>There are several built-in ways of doing this. One way would be:</p>
+
+<pre><code>(remove-if-not 'good-enough-score-p word-list)
+</code></pre>
+
+<p>And another:</p>
+
+<pre><code>(loop for word in word-list  
+      when (good-enough-score-p word)
+      collect word)
+</code></pre>
+
+<p>And yet another:</p>
+
+<pre><code>(mapcan (lambda (word)
+          (when (good-enough-score-p word)
+            (list word)))
+        word-list)
+</code></pre>
+
+<p>Etc... There's also <a href=""http://series.sourceforge.net/"" rel=""noreferrer"">SERIES</a> and <a href=""http://common-lisp.net/project/iterate/"" rel=""noreferrer"">Iterate</a>. The Iterate version is identical to the LOOP version, but the SERIES version is interesting:</p>
+
+<pre><code>(collect (choose-if 'good-enough-score-p (scan word-list))))
+</code></pre>
+
+<p>So, yes, you're very likely to reinvent <em>some</em> wheel. :-)</p>
+",2967,Lu&#237;s Oliveira,2967,Lu&#237;s Oliveira,2008-09-18T08:25:47.590,2008-09-18T08:25:47.590,,,,1,,CC BY-SA 2.5,38571,,
+38824,1,38851,2008-09-02T04:38:06.430,7,1181,"<p>I'm thinking of starting a wiki, probably on a low cost LAMP hosting account. I'd like the option of exporting my content later in case I want to run it on <code>IIS/ASP.NET</code> down the line. I know in the weblog world, there's an open standard called BlogML which will let you export your blog content to an <strong>XML</strong> based format on one site and import it into another. Is there something similar with wikis?</p>
+",5,Jon Galloway,5423108,,2017-07-04T08:47:44.007,2017-07-04T08:47:44.007,Is Wiki Content Portable?,|asp.net|iis|wiki|,3,0,,CC BY-SA 3.0,,,
+38825,2,,2008-09-02T04:38:23.357,0,,"<p>I'm not familiar specifically with CakePHP, but this kind of thing seems to happen anywhere with fixtures.</p>
+
+<p>There is no built in way in rails at least for this to happen, and I imagine not in cakePHP or anywhere else either because the whole idea of a fixture, is that it is <strong>fixed</strong></p>
+
+<p>There are 2 'decent' workarounds I'm aware of</p>
+
+<ul>
+<li><p>Write a <code>changefixture</code> method, and just before you do your asserts/etc, run it with the parameters of what to change. It should go and update the database or whatever needs to be done.</p></li>
+<li><p>Don't use fixtures at all, and use some kind of object factory or object generator to create your objects each time</p></li>
+</ul>
+",234,Orion Edwards,,,,2008-09-02T04:38:23.357,,,,0,,CC BY-SA 2.5,37785,,
+38826,2,,2008-09-02T04:38:25.260,3,,"<p><a href=""http://www.sphinxsearch.com"" rel=""nofollow noreferrer"">Sphinx</a> is one of the best solutions. It's written in C++ and has amazing performance.</p>
+",1196,aku,1196,aku,2008-09-02T04:44:53.887,2008-09-02T04:44:53.887,,,,1,,CC BY-SA 2.5,38822,,
+38827,2,,2008-09-02T04:39:28.673,21,,"<p>I don't like either one. What happens when someone is both a member and an employee?</p>
+",1554,Brad Wilson,,,,2008-09-02T04:39:28.673,,,,4,,CC BY-SA 2.5,38820,,
+38829,2,,2008-09-02T04:41:11.573,63,,"<p>The question is simply answered by recognising that inheritance models an ""IS-A"" relationship, while membership models a ""HAS-A"" relationship.</p>
+
+<ul>
+<li>An employee IS A user</li>
+<li>An employee HAS A userinfo</li>
+</ul>
+
+<p>Which one is correct? This is your answer.</p>
+",3146,1800 INFORMATION,3146,1800 INFORMATION,2008-09-02T04:46:20.093,2008-09-02T04:46:20.093,,,,3,,CC BY-SA 2.5,38820,,
+38834,2,,2008-09-02T04:47:39.840,4,,"<p>Neither one is good. Too much mutable state. You should not be able to construct an instance of a class that is in an invalid or partially initialized state.</p>
+
+<p>That said, the second one is better because it favours composition over inheritance.</p>
+",3434,,,,,2008-09-02T04:47:39.840,,,,2,,CC BY-SA 2.5,38820,,
+38835,2,,2008-09-02T04:47:53.803,0,,"<p>I haven't heard of WikiML.</p>
+
+<p>I think your biggest obstacle is gonna be converting one wiki markup to another. For example, some wikis use markdown (which is what Stack Overflow uses), others use another markup syntax (e.g. BBCode, ...), etc.. The bottom line is - assuming the contents are databased it's not impossible to export and parse it to make it ""fit"" in another system. It might just be a pain in the ass.</p>
+
+<p>And if the contents are not databased, it's gonna be a royal pain in the ass. :D</p>
+
+<p>Another solution would be to stay with the same system. I am not sure what the reason is for changing the technology later on. It's not like a growing project requires IIS/ASP.NET all of the sudden. (It might just be the other way around.) But for example, if you could stick with PHP for a while, you could also run that on IIS.</p>
+",2859,Till,,,,2008-09-02T04:47:53.803,,,,0,,CC BY-SA 2.5,38824,,
+38836,2,,2008-09-02T04:48:42.553,0,,"<p>I second Sphinx, but <a href=""http://lucene.apache.org/"" rel=""nofollow noreferrer"">Lucene</a> is also not so bad despite the Java. :) If you are not dealing with too much data spread out etc., then also look into MySQL's <a href=""http://dev.mysql.com/doc/refman/5.0/en/fulltext-search.html"" rel=""nofollow noreferrer"">FULLTEXT</a>. We are using it to search across a 20 GB database.</p>
+",2859,Till,,,,2008-09-02T04:48:42.553,,,,0,,CC BY-SA 2.5,38822,,
+38838,1,,2008-09-02T04:49:37.887,14,16343,"<p>I am using the basic-auth twitter API (<a href=""https://groups.google.com/d/topic/twitter-development-talk/wD-isa6Q0qk/discussion"" rel=""noreferrer"">no longer available</a>) to integrate twitter with my blog's commenting system.  The problem with this and many other web APIs out there is that they require the user's username and password to do anything useful.  I don't want to deal with the hassle and cost of installing a SSL certificate, but I also don't want passwords passed over the wire in clear text.</p>
+
+<p>I guess my general question is: <strong>How can I send sensitive data over an insecure channel?</strong></p>
+
+<p>This is my current solution and I'd like to know if there are any holes in it:</p>
+
+<ol>
+<li>Generate a random key on the server (I'm using php).</li>
+<li>Save the key in a session and also output the key in a javascript variable.</li>
+<li>On form submit, use <a href=""http://tero.co.uk/des/"" rel=""noreferrer"">Triple DES in javascript</a> with the key to encrypt the password.</li>
+<li>On the server, decrypt the password using the key from the session and then destroy the session.</li>
+</ol>
+
+<p>The end result is that only the encrypted password is sent over the wire and the key is only used once and never sent with the password.  Problem solved?</p>
+",744,dsims,744,travis,2013-02-13T16:21:35.143,2022-06-22T10:02:09.977,Two-way password encryption without ssl,|javascript|security|encryption|passwords|,13,1,0,CC BY-SA 3.0,,,
+38839,2,,2008-09-02T04:52:04.930,0,,"<p>The easiest way to keep both languages straight is to do your thinking and code writing in Common Lisp. Common Lisp code can be converted into Scheme code with relative ease; however, going from Scheme to Common Lisp can cause a few headaches. I remember once where I was using a letrec in Scheme to store both variables and functions and had to split it up into the separate CL functions for the variable and function namespaces respectively.</p>
+
+<p>In all practicality though I don't make a habit of writing CL code, which makes the times that I do have to all the more painful.</p>
+",658,Kyle,,,,2008-09-02T04:52:04.930,,,,0,,CC BY-SA 2.5,31561,,
+38842,1,42760,2008-09-02T04:52:52.027,4,9077,"<p>I need to do a simple mail merge in OpenOffice using C++, VBScript, VB.Net or C# via OLE or native API. Are there any good examples available?</p>
+",3146,1800 INFORMATION,9567,Torsten Marek,2008-09-26T16:56:06.620,2013-08-02T01:27:51.013,How to do a simple mail merge in OpenOffice,|c#|c++|com|openoffice.org|ole|,2,0,0,CC BY-SA 2.5,,,
+38843,2,,2008-09-02T04:53:31.403,3,,"<blockquote>
+  <p>The problem with turning off this ""hosting process"" is that all the ""run and rewrite"" functionality is no longer available.</p>
+</blockquote>
+
+<p>The Visual Studio Hosting Process is not needed to allow Edit and Continue.  It is used for ""Design time expression Evalutation"" in the case where the project is a dll rather than an EXE. It is also used to provide debugging for partial trust scenarios.  See the <a href=""http://msdn.microsoft.com/en-us/library/ms242202.aspx"" rel=""nofollow noreferrer"">documentation</a> for everything it does.</p>
+
+<p>It is highly unlikely it does anything you need, so don't feel bad <a href=""http://msdn.microsoft.com/en-us/library/ms185330.aspx"" rel=""nofollow noreferrer"">turning it off</a>.</p>
+",3892,Steve Steiner,,,,2008-09-02T04:53:31.403,,,,0,,CC BY-SA 2.5,33338,,
+38844,2,,2008-09-02T04:55:21.460,1,,"<p><a href=""http://www.dtsearch.com/"" rel=""nofollow noreferrer"">DT Search</a> is hands down the best search tool I have used.  They have a number of solutions available.  Their Engine will run on Native Win32, Linux or .NET.  It will index pretty much every kind of document you might have (Excel, PDF, Word, etc.)  I did some benchmarks comparisons a while ago and it was the easiest to use and had the best performance.  </p>
+",255,Jim McKeeth,,,,2008-09-02T04:55:21.460,,,,0,,CC BY-SA 2.5,38822,,
+38845,2,,2008-09-02T04:55:48.137,10,,"<p>Your method has a flaw - if someone were to intercept the transmission of the key to the user and the user's encrypted reply they could decrypt the reply and obtain the username/password of the user.</p>
+
+<p>However, there is a way to securely send information over an unsecure medium so long as the information is not capable of being modified in transit known as the <a href=""http://en.wikipedia.org/wiki/Diffie-Hellman"" rel=""noreferrer"">Diffie-Hellman algorithm</a>. Basically two parties are able to compute the shared key used to encrypt the data based on their conversations - yet an observer does not have enough information to deduce the key.</p>
+
+<p>Setting up the conversation between the client and the server can be tricky though, and much more time consuming than simply applying SSL to your site. You don't even have to pay for it - you can generate a self-signed certificate that provides the necessary encryption. This won't protect against man-in-the-middle attacks, but neither will the Diffie-Hellman algorithm.</p>
+",658,Kyle,658,Kyle,2008-09-02T05:06:45.240,2008-09-02T05:06:45.223,,,,1,,CC BY-SA 2.5,38838,,
+38846,1,38853,2008-09-02T04:58:46.320,9,10463,"<p>What are the fundamentals to accomplish data encryption with exactly two keys (which could be password-based), but needing only one (either one) of the two keys to decrypt the data?</p>
+
+<p>For example, data is encrypted with a user's password and his company's password, and then he or his company can decrypt the data. Neither of them know the other password. Only one copy of the encrypted data is stored.</p>
+
+<p>I don't mean public/private key.  Probably via symmetric key cryptography and maybe it involves something like XORing the keys together to use them for encrypting. </p>
+
+<p>Update: I would also like to find a solution that does not involve storing the keys at all.</p>
+",3153,Brian R. Bondy,3474,erickson,2008-11-05T19:07:54.477,2014-08-06T11:27:16.617,How to encrypt one message for multiple recipients?,|security|encryption|cryptography|,5,1,0,CC BY-SA 2.5,,,
+38847,2,,2008-09-02T05:00:32.320,6,,"<p>If you use <code>preg_match</code>, use the <strong>""U""</strong> flag to make it un-greedy.</p>
+
+<pre><code>preg_match(""/&lt;p&gt;(.*)&lt;\/p&gt;/U"", $blog_post, &amp;$matches);
+</code></pre>
+
+<p><code>$matches[1]</code> will then contain the first paragraph.</p>
+",276,Erik &#214;jebo,2071395,Erik &#214;jebo,2013-06-01T19:06:44.713,2013-06-01T19:06:44.713,,,,0,,CC BY-SA 3.0,38691,,
+38848,2,,2008-09-02T05:01:35.843,6,,"<p>Generally speaking, what you do is encrypt the data with a randomly generated key, and then append versions of that random key that have been encrypted with every known key. So anybody with a valid key can discover the 'real' key that was used to encrypt the data.</p>
+",1554,Brad Wilson,,,,2008-09-02T05:01:35.843,,,,0,,CC BY-SA 2.5,38846,,
+38850,2,,2008-09-02T05:03:04.967,34,,"<blockquote>
+  <ol>
+  <li>Generate a random key on the server (I'm using php).</li>
+  <li>Save the key in a session and also output the key in a javascript variable.</li>
+  <li>On form submit, use Triple DES in javascript with the key to encrypt the password.</li>
+  </ol>
+</blockquote>
+
+<p>This avoids sending the password in the clear over the wire, but it requires you to send the key in the clear over the wire, which would allow anyone eavesdropping to decode the password.</p>
+
+<p>It's been said before and I'll say it again: don't try to make up your own cryptographic protocols!  There are established protocols out there for this kind of thing that have been created, peer reviewed, beat on, hacked on, poked and prodded by professionals, <strong>use them!</strong>  No one person is going to be able to come up with something better than the entire cryptographic and security community working together.</p>
+",2600,Chris Upchurch,,,,2008-09-02T05:03:04.967,,,,1,,CC BY-SA 2.5,38838,,
+38851,2,,2008-09-02T05:03:06.653,6,,"<p>The correct answer is  ... ""it depends"".</p>
+
+<p>It depends on which wiki you're using or planning to use. I've used various over the years <a href=""http://moinmo.in/"" rel=""noreferrer"">MoinMoin</a> was ok, used files rather than database, <a href=""https://help.ubuntu.com/"" rel=""noreferrer"">Ubuntu</a> seem to like it. <a href=""http://www.mediawiki.org/wiki/MediaWiki"" rel=""noreferrer"">MediaWiki</a>, everyone knows about and <a href=""http://jamwiki.org"" rel=""noreferrer"">JAMWiki</a> is a java clone(ish) of MediaWiki with the aim to be markup compatible with MediaWiki, both use databases and you can generally connect whichever database you want, JAMWiki is pre-configured to use an internal HSQLDB instance.</p>
+
+<p>I recently converted about 80 pages from a MoinMoin wiki into JAMWiki pages and this was probably 90% handled by a tiny perl script I found somewhere (I'll provide a link if I can find it again). The other 10% was unfortunately a by-hand experience (they were of the utmost importance with them being recipies for the missus) ;-)</p>
+
+<p>I also recently setup a Mediawiki instance for work and that took all of about 8 minutes to do. So that'd be my choice.</p>
+",1915,Scott,,,,2008-09-02T05:03:06.653,,,,1,,CC BY-SA 2.5,38824,,
+38852,2,,2008-09-02T05:03:48.960,18,,"<p>Ask yourself the following:</p>
+
+<ul>
+<li>Do you want to model an Employee <em>IS</em> a User?  If so, chose inheritance.</li>
+<li>Do you want to model an Employee <em>HAS</em> a User information?  If so, use composition.</li>
+<li>Are virtual functions involved between the User (info) and the Employee?  If so, use inheritance.</li>
+<li>Can an Employee have multiple instances of User (info)?  If so, use composition.</li>
+<li>Does it make sense to assign an Employee object to a User (info) object?  If so, use inheritance.</li>
+</ul>
+
+<p>In general, strive to model the reality your program simulates, under the constraints of code complexity and required efficiency.</p>
+",456,mutable,,,,2008-09-02T05:03:48.960,,,,1,,CC BY-SA 2.5,38820,,
+38853,2,,2008-09-02T05:04:02.670,21,,"<p>The way this is customarily done is to generate a single symmetric key to encrypt the data. Then you encrypt the symmetric key with each recipient's key or password to that they can decrypt it on their own. S/MIME (actually the Cryptographic Message Syntax on which S/MIME is based) uses this technique.</p>
+
+<p>This way, you only have to store one copy of the encrypted message, but multiple copies of its key.</p>
+",3474,erickson,,,,2008-09-02T05:04:02.670,,,,7,,CC BY-SA 2.5,38846,,
+38854,2,,2008-09-02T05:06:18.970,2,,"<p>So how is this any more secure? Even though you might have secured browser&lt;>your server, what about the rest of the Internet (your server&lt;>twitter)?</p>
+
+<p>IMHO, it's unacceptable to ask for a username and password of another service and expect people to enter that. And if you care that much - don't integrate them until they get their act straight and re-enable <a href=""http://oauth.net/"" rel=""nofollow noreferrer"">OAuth</a>. (They supported it for a while, but disabled it a few months ago.)</p>
+
+<p>In the mean time, why not offer OpenID? Every Google, Yahoo!, VOX etc. account has one. People might not be aware of it but chances are really, really high that they already have OpenID. <a href=""http://openid.net/get/"" rel=""nofollow noreferrer"">Check this list</a> to see what I mean.</p>
+",2859,Till,,,,2008-09-02T05:06:18.970,,,,1,,CC BY-SA 2.5,38838,,
+38855,2,,2008-09-02T05:07:17.563,1,,"<p>I find this one also very useful:
+<kbd>Ctrl</kbd><kbd>K</kbd> + <kbd>Ctrl</kbd><kbd>L</kbd> - Clear alll bookmarks</p>
+",1596,Hershi,9454010,,2021-06-11T21:42:24.833,2021-06-11T21:42:24.833,,,,0,,CC BY-SA 4.0,38784,,
+38857,2,,2008-09-02T05:08:59.307,3,,"<p>Depending on what you need a tree structure for, you might not need any pre-built implementation. Perl already supports them using arrays of arrayrefs.</p>
+<p>For example, a simple representation of this tree</p>
+<pre><code>             t
+           /   \
+          a     d
+         / \   / \
+        b   c e   f
+</code></pre>
+<p>could be represented by the following Perl code:</p>
+<pre><code>$tree = [ t =&gt; [ a =&gt; [ b =&gt; [], c =&gt; [] ]
+                 d =&gt; [ e =&gt; [], f =&gt; [] ] ] ];
+</code></pre>
+<p>Here, the tree's representation is as nested pairs: first the element (in this case, the letter), then an anonymous array reference representing the children of that element. Note that <code>=&gt;</code> is just a fancy comma in Perl that exempts you having to put quotes around the token to the left of the comma, provided it is a single word. The above code could also have been written thus:</p>
+<pre><code>$tree = [ 't', [ 'a' , [ 'b' , [], 'c' , [] ]
+                 'd' , [ 'e' , [], 'f' , [] ] ] ];
+</code></pre>
+<p>Here's a simple depth-first accumulator of all the elements in the tree:</p>
+<pre><code>sub elements {
+    my $tree = shift;
+
+    my @elements;
+    my @queue = @$tree;
+    while (@queue) {
+        my $element  = shift @queue;
+        my $children = shift @queue;
+        push @elements, $element;
+        unshift @queue, @$children;
+    }
+
+    return @elements;
+}
+
+@elements = elements($tree)     # qw(t a b c d e f)
+</code></pre>
+<p>(For breadth first, change the line <code>unshift @queue, @$children</code> to <code>push @queue, @$children</code>)</p>
+<p>So, depending on what operations you want to perform on your tree, the simplest thing might be just to use Perl's built-in support for arrays and array references.</p>
+",3101,nohat,2430549,nohat,2020-08-26T15:17:56.710,2020-08-26T15:17:56.710,,,,0,,CC BY-SA 4.0,37662,,
+38858,2,,2008-09-02T05:12:10.857,2,,"<p>When the key is sent between the client and the server it is clear text and subject to interception.  Combine that with the encrypted text of the password and the password is decrypted.  </p>
+
+<p><a href=""http://en.wikipedia.org/wiki/Diffie-Hellman"" rel=""nofollow noreferrer"">Diffie-Hellman</a> is a good solution.  If you only need to authenticate them, and not actually transmit the password (because the password is already stored on the server) then you can use <a href=""http://www.ietf.org/rfc/rfc2617.txt"" rel=""nofollow noreferrer"">HTTP Digest Authentication</a>, or some variation there of.</p>
+",255,Jim McKeeth,,,,2008-09-02T05:12:10.857,,,,0,,CC BY-SA 2.5,38838,,
+38861,1,38921,2008-09-02T05:14:49.587,0,971,"<p>I recently printed out Jeff Atwood's <a href=""http://www.codinghorror.com/blog/archives/001157.html"" rel=""nofollow noreferrer"">Understanding The Hardware</a> blog post and plan on taking it to Fry's Electronics and saying to them ""Give me all the parts on these sheets so I can put this together."" However, I'm going to be installing 64bit Windows Server 2008 on this machine so before I get all the parts:</p>
+
+<p>Will all this hardware be 64bit Server 2008 compatible? - i.e. all drivers available for this hardware for this OS?</p>
+",1463,Guy,19756,alexandrul,2008-11-29T15:25:36.317,2008-11-29T15:25:36.317,Will this hardware be 64bit Windows Server 2008 compatible?,|hardware|windows-server-2008|,3,0,,CC BY-SA 2.5,,,
+38863,2,,2008-09-02T05:16:02.067,0,,"<p>I think I thought of a solution that would work:</p>
+
+<pre><code>D = data to encrypt
+h1 = hash(userpassword)
+h2 = hash(companyPassword)
+k = h1 concat h2
+
+E = function to encrypt
+//C is the encrypted data
+C = E_h1(h2) concat E_h2(h1) concat E_k(D)
+</code></pre>
+
+<p>Then either person can decrypt the hash of the other person, and then combine them to decrypt the rest of the data.</p>
+
+<p>Perhaps there is a better solution than this though?</p>
+",3153,Brian R. Bondy,,,,2008-09-02T05:16:02.067,,,,1,,CC BY-SA 2.5,38846,,
+38864,1,39209,2008-09-02T05:16:23.360,5,6371,"<p>Consider the following setup:
+A windows PC with a LAN interface and a WiFi interface (the standard for any new laptop). Each of the interfaces might be connected or disconnected from a network. I need a way to determine which one of the adapters is the one connected to the internet - specifically, in case they are both connected to different networks, one with connection to the internet and one without.</p>
+
+<p>My current solution involves using IPHelper's ""<a href=""http://msdn.microsoft.com/en-us/library/aa365920(VS.85).aspx"" rel=""noreferrer"">GetBestInterface</a>"" function and supplying it with the IP address ""0.0.0.0"".</p>
+
+<p>Do you have any other solutions you might suggest to this problem?</p>
+
+<p>Following some of the answers, let me elaborate:</p>
+
+<ul>
+<li>I need this because I have a product that has to choose which adapter to bind to. I have no way of controlling the setup of the network or the host where the product will run and so I need a solution that is as robust as possible, with as few assumptions as possible.</li>
+<li>I need to do this in code, since this is part of a product.</li>
+</ul>
+
+<p>@Chris Upchurch: This makes me dependent on google.com being up (usually not a problem) and on any personal firewall that might be installed to allow pinging.</p>
+
+<p>@Till: Like Steve Moon said, relying on the adapter's address is kind of risky because you make a lot of assumptions on the internal network setup.</p>
+
+<p>@Steve Moon: Looking at the routing table sounds like a good idea, but instead of applying the routing logic myself, I am trying to use ""GetBestInterface"" as described above. I believe what it should do is exactly what you outlined in your answer, but I am not really sure. The reason I'm reluctant to implement my own ""routing logic"" is that there's a better chance that I'll get it wrong than if I use a library/API written and tested by more ""hard-core"" network people.</p>
+",1596,Hershi,1596,Hershi,2008-09-02T06:12:14.397,2008-09-17T12:36:27.650,How do you find out which NIC is connected to the internet?,|windows|networking|iphelper|,8,0,,CC BY-SA 2.5,,,
+38865,2,,2008-09-02T05:18:27.613,0,,"<p>Yes, all that stuff should be fine (motherboard and CPU hardware, motherboard drivers, video card drivers).</p>
+",1554,Brad Wilson,,,,2008-09-02T05:18:27.613,,,,0,,CC BY-SA 2.5,38861,,
+38866,2,,2008-09-02T05:19:39.827,-1,,"<p>Ping google.com though each NIC.</p>
+",2600,Chris Upchurch,,,,2008-09-02T05:19:39.827,,,,0,,CC BY-SA 2.5,38864,,
+38869,2,,2008-09-02T05:20:43.007,10,,"<p>I've got to disagree with Josh.  What happens if you're using a huge hierarchical structure like a company organization.  People can join/leave the company, change reporting lines, etc... Maintaining the ""distance"" would be a big problem and you would have to maintain two tables of data.</p>
+
+<p>This query (SQL Server 2005 and above) would let you see the complete line of any person AND calculates their place in the hierarchy and it only requires a single table of user information.  It can be modified to find any child relationship.</p>
+
+<pre><code>--Create table of dummy data
+create table #person (
+personID integer IDENTITY(1,1) NOT NULL,
+name      varchar(255) not null,
+dob       date,
+father    integer
+);
+
+INSERT INTO #person(name,dob,father)Values('Pops','1900/1/1',NULL);  
+INSERT INTO #person(name,dob,father)Values('Grandma','1903/2/4',null);
+INSERT INTO #person(name,dob,father)Values('Dad','1925/4/2',1);
+INSERT INTO #person(name,dob,father)Values('Uncle Kev','1927/3/3',1);
+INSERT INTO #person(name,dob,father)Values('Cuz Dave','1953/7/8',4);
+INSERT INTO #person(name,dob,father)Values('Billy','1954/8/1',3);
+
+DECLARE @OldestPerson INT; 
+SET @OldestPerson = 1; -- Set this value to the ID of the oldest person in the family
+
+WITH PersonHierarchy (personID,Name,dob,father, HierarchyLevel) AS
+(
+   SELECT
+      personID
+      ,Name
+      ,dob
+      ,father,
+      1 as HierarchyLevel
+   FROM #person
+   WHERE personID = @OldestPerson
+
+   UNION ALL
+
+   SELECT
+    e.personID,
+      e.Name,
+      e.dob,
+      e.father,
+      eh.HierarchyLevel + 1 AS HierarchyLevel
+   FROM #person e
+      INNER JOIN PersonHierarchy eh ON
+         e.father = eh.personID
+)
+
+SELECT *
+FROM PersonHierarchy
+ORDER BY HierarchyLevel, father;
+
+DROP TABLE #person;
+</code></pre>
+",3742,Khaaaan,,,,2008-09-02T05:20:43.007,,,,1,,CC BY-SA 2.5,38801,,
+38870,1,38882,2008-09-02T05:21:36.203,16,14331,"<p>I have the following tables in my database that have a many-to-many relationship, which is expressed by a connecting table that has foreign keys to the primary keys of each of the main tables:</p>
+
+<ul>
+<li>Widget: WidgetID (PK), Title, Price  </li>
+<li>User: UserID (PK), FirstName, LastName</li>
+</ul>
+
+<p>Assume that each User-Widget combination is unique. I can see two options for how to structure the connecting table that defines the data relationship:</p>
+
+<ol>
+<li>UserWidgets1: UserWidgetID (PK), WidgetID (FK), UserID (FK)  </li>
+<li>UserWidgets2: WidgetID (PK, FK), UserID (PK, FK)</li>
+</ol>
+
+<p>Option 1 has a single column for the Primary Key. However, this seems unnecessary since the only data being stored in the table is the relationship between the two primary tables, and this relationship itself can form a unique key. Thus leading to option 2, which has a two-column primary key, but loses the one-column unique identifier that option 1 has. I could also optionally add a two-column unique index (WidgetID, UserID) to the first table.</p>
+
+<p>Is there any real difference between the two performance-wise, or any reason to prefer one approach over the other for structuring the UserWidgets many-to-many table?</p>
+",51,Yaakov Ellis,,,,2021-11-14T07:28:56.697,One or Two Primary Keys in Many-to-Many Table?,|database|data-structures|indexing|schema|,9,1,0,CC BY-SA 2.5,,,
+38872,2,,2008-09-02T05:22:59.630,0,,"<p>Start > Run > cmd.exe (this works in XP and Vista): <code>ipconfig /all</code></p>
+
+<p>This displays all info about the interfaces in your computer. The ""public"" facing interface should have a public IP address. For starters, <strong>it should not</strong> be 192.168.x.x or 10.x.x.x :)</p>
+",2859,Till,,,,2008-09-02T05:22:59.630,,,,0,,CC BY-SA 2.5,38864,,
+38873,2,,2008-09-02T05:23:18.193,1,,"<p>To answer your question I don't believe that there's such a standard as WikiML as Till called it.</p>
+
+<p>As strange as it sounds, I've investigated screen scraping a wiki for a co-worker to help him port it to another wiki engine. It turned out that screen scraping would have been easier, quicker and more efficient to write to move this particular file based wiki to another one or a CMS.</p>
+
+<p>Given the context that you wrote the question in I would bite the bullet now and pay the little extra for a windows hosted account and put Screwturn wiki on it. You're got the option of using file based or SQL Server based back end for it but because one of your requirements is low cost I'm guessing that you would use file based now for a cheaper hosted account and then you can always upscale the back end to SQL Server.</p>
+",1463,Guy,,,,2008-09-02T05:23:18.193,,,,0,,CC BY-SA 2.5,38824,,
+38875,1,38886,2008-09-02T05:24:28.893,24,26698,"<p>My website was recently attacked by, what seemed to me as, an innocent code:</p>
+
+<pre><code>&lt;?php
+  if ( isset( $ _GET['page'] ) ) {
+    include( $ _GET['page'] . "".php"" );
+  } else {
+    include(""home.php"");
+  }
+?&gt;
+</code></pre>
+
+<p>There where no SQL calls, so I wasn't afraid for SQL Injection. But, apparently, SQL isn't the only kind of injection.</p>
+
+<p>This website has an explanation and a few examples of avoiding code injection: <a href=""http://www.theserverpages.com/articles/webmasters/php/security/Code_Injection_Vulnerabilities_Explained.html"" rel=""noreferrer"">http://www.theserverpages.com/articles/webmasters/php/security/Code_Injection_Vulnerabilities_Explained.html</a></p>
+
+<p>How would you protect this code from code injection?</p>
+",2644,pek,,,,2013-09-22T12:47:26.650,Best way to avoid code injection in PHP,|php|security|code-injection|,10,0,0,CC BY-SA 2.5,,,
+38876,2,,2008-09-02T05:24:39.533,0,,"<p>Look at the routing table? Generally, unless you're routing between the networks in windows (which is possible, but unusual for a client computer these days) the interface that holds the default route is going to have the Internet connection.</p>
+
+<p>Your question didn't detail why or what you're doing this with so I can't provide any specifics. The command line tool ""route"" may be of some help, but there are probably libraries for whatever programming language you're using to look at the routing table.</p>
+
+<p>You can't rely on the IP address of the interface (e.g., assuming an RFC-1918 address [192.168.0.0/16, 172.16.0.0/12, 10.0.0.0/8] isn't the internet) since most sites have some kind of NATed firewall or proxy setup and the ""internet"" interface is really on a ""private"" lan that gets you out to the Internet.</p>
+
+<p>UPDATE: Based on your further information, it sounds like you have a decent solution. I'm not so sure about the choice of 0.0.0.0 since that's a boundary case for IP address -- might be OK on your particular mix of platform/language. Sounds (from the API description) like you could just specify an address, so why not some address known to be on the Internet, e.g. the IP address of your web site, or something more random like 65.66.67.68? Just make sure not to pick one of the rfc-1918 addresses, or the localhost range (127.0.0.0/8), or multicast, any other reserved range, and any address that resolves to a .mil or .gov (while it doesn't sound like getbestinterface sends any traffic, it would suck to find out by having the feds break your door down... :)</p>
+",3660,Steve Moon,3660,Steve Moon,2008-09-02T10:38:17.173,2008-09-02T10:38:17.173,,,,0,,CC BY-SA 2.5,38864,,
+38878,2,,2008-09-02T05:25:18.080,0,,"<p>Since each User-Widget combination is unique, you should represent that in your table by making the combination unique. In other words, go with option 2. Otherwise you may have two entries with the same widget and user IDs but different user-widget IDs.</p>
+",658,Kyle,,,,2008-09-02T05:25:18.080,,,,0,,CC BY-SA 2.5,38870,,
+38879,2,,2008-09-02T05:25:53.837,6,,"<p>You don't have to have a certificate on your server; it's up to the client whether they are willing to talk to an unauthenticated server. Key agreement can still be performed to establish a private channel. It wouldn't be safe to send private credentials to an unauthenticated server though, which is why you don't see SSL used this way in practice.</p>
+
+<p>To answer your general question: <strong>you just send it.</strong> I think your <em>real</em> general question is: <em>&ldquo;How do I send sensitive data over an insecure channel&mdash;and keep it secure?&rdquo;</em> <strong>You can't.</strong></p>
+
+<p>It sounds like you've decided that security isn't worth the $10&ndash;20 per month a certificate would cost, and to protect Twitter passwords, that's probably true. So, why spend time to provide the illusion of security? Just make it clear to your users that their password will be sent in the clear and let them make their own choice.</p>
+",3474,erickson,,,,2008-09-02T05:25:53.837,,,,0,,CC BY-SA 2.5,38838,,
+38882,2,,2008-09-02T05:28:28.573,24,,"<p>You only have one primary key in either case. The second one is what's called a compound key. There's no good reason for introducing a new column. In practise, you will have to keep a unique index on all candidate keys. Adding a new column buys you nothing but maintenance overhead.</p>
+
+<p>Go with option 2.</p>
+",3434,Apocalisp,,,,2008-09-02T05:28:28.573,,,,2,,CC BY-SA 2.5,38870,,
+38883,2,,2008-09-02T05:29:15.293,0,,"<p>The userwidgetid in the first table is not needed, as like you said the uniqueness comes from the combination of the widgetid and the userid.</p>
+
+<p>I would use the second table, keep the foriegn keys and add a unique index on widgetid and userid.</p>
+
+<p>So: </p>
+
+<pre>
+userwidgets( widgetid(fk), userid(fk),
+             unique_index(widgetid, userid)
+)
+</pre>
+
+<p>There is some preformance gain in not having the extra primary key, as the database would not need to calculate the index for the key. In the above model though this index (through the unique_index) is still calculated, but I believe that this is easier to understand.</p>
+",716,roo,,,,2008-09-02T05:29:15.293,,,,0,,CC BY-SA 2.5,38870,,
+38884,2,,2008-09-02T05:29:48.023,4,,"<p>I'm assuming you deal with files in the same directory:</p>
+
+<pre><code>&lt;?php
+if (isset($_GET['page']) &amp;&amp; !empty($_GET['page'])) {
+  $page = urldecode($_GET['page']);
+  $page = basename($page);
+  $file = dirname(__FILE__) . ""/{$page}.php"";
+  if (!file_exists($file)) {
+    $file = dirname(__FILE__) . '/home.php';
+  }
+} else {
+  $file = dirname(__FILE__) . '/home.php';
+}
+include $file;
+?&gt;
+</code></pre>
+
+<p>This is not too pretty, but should fix your issue.</p>
+",2859,Till,,,,2008-09-02T05:29:48.023,,,,1,,CC BY-SA 2.5,38875,,
+38885,2,,2008-09-02T05:29:52.390,5,,"<p>The #1 rule when accepting user input is always sanitize it. Here, you're not sanitizing your page GET variable before you're passing it into include. You should perform a basic check to see if the file exists on your server before you include it.</p>
+",658,Kyle,,,,2008-09-02T05:29:52.390,,,,1,,CC BY-SA 2.5,38875,,
+38886,2,,2008-09-02T05:30:06.120,40,,"<p>Use a whitelist and make sure the page is in the whitelist:</p>
+
+<pre><code>  $whitelist = array('home', 'page');
+
+  if (in_array($_GET['page'], $whitelist)) {
+        include($_GET['page'].'.php');
+  } else {
+        include('home.php');
+  }
+</code></pre>
+",813,Jeremy Ruten,,,,2008-09-02T05:30:06.120,,,,1,,CC BY-SA 2.5,38875,,
+38888,2,,2008-09-02T05:33:35.923,2,,"<p>What is the benefit of a primary key in this scenario? Consider the option of no primary key:
+  UserWidgets3: WidgetID (FK), UserID (FK)</p>
+
+<p>If you want uniqueness then use either the compound key (UserWidgets2) or a uniqueness constraint.</p>
+
+<p>The usual performance advantage of having a primary key is that you often query the table by the primary key, which is fast. In the case of many-to-many tables you don't usually query by the primary key so there is no performance benefit. Many-to-many tables are queried by their foreign keys, so you should consider adding indexes on WidgetID and UserID.</p>
+",2785,liammclennan,,,,2008-09-02T05:33:35.923,,,,0,,CC BY-SA 2.5,38870,,
+38889,2,,2008-09-02T05:34:25.157,5,,"<p>Gregg Miskely has a <a href=""http://blogs.msdn.com/greggm/archive/2004/10/04/237519.aspx"" rel=""noreferrer"">blog post</a> on this.  You might get it to work if both local accounts have the same user name and password.  You might also try dropping your good box from it's domain so that you are going from a workgroup to a domain rather than domain to domain.</p>
+",3892,Steve Steiner,,,,2008-09-02T05:34:25.157,,,,0,,CC BY-SA 2.5,29668,,
+38890,1,38897,2008-09-02T05:34:35.720,1,1890,"<p>Is there a way to enforce constraint checking in MSSQL only when inserting new rows?  I.e. allow the constraints to be violated when removing/updating rows?</p>
+
+<p>Update: I mean FK constraint.</p>
+",3153,Brian R. Bondy,15401,Nigel Campbell,2008-10-08T22:25:43.007,2008-10-08T22:25:43.007,Enforce constraint checking only when inserting rows in MSSQL?,|sql-server|database|,3,0,,CC BY-SA 2.5,,,
+38892,2,,2008-09-02T05:37:42.387,1,,"<p>I think your best bet is to remove the explicit constraint and add a <a href=""http://msdn.microsoft.com/en-us/library/ms180169.aspx"" rel=""nofollow noreferrer"">cursor</a> for inserts, so you can perform your checking there and raise an error if the constraint is violated.</p>
+",372,Jon Limjap,,,,2008-09-02T05:37:42.387,,,,0,,CC BY-SA 2.5,38890,,
+38896,2,,2008-09-02T05:42:13.377,3,,"<p>Although it costs, I highly recommend <a href=""http://www.kinook.com/VisBuildPro/"" rel=""nofollow noreferrer"">Visual Build</a>.  It works with MSBuild, and old tools like Visual Basic.  It is scriptable, and can do everything from making installers to simple Continuous Integration.</p>
+",3798,Kris Erickson,,,,2008-09-02T05:42:13.377,,,,0,,CC BY-SA 2.5,37666,,
+38897,2,,2008-09-02T05:42:55.557,7,,"<p>You could create an INSERT TRIGGER that checks that the conditions are met. That way all updates will go straight through.</p>
+
+<pre><code>CREATE TRIGGER employee_insupd
+ON employee
+FOR INSERT
+AS
+/* Get the range of level for this job type from the jobs table. */
+DECLARE @min_lvl tinyint,
+   @max_lvl tinyint,
+   @emp_lvl tinyint,
+   @job_id smallint
+SELECT @min_lvl = min_lvl, 
+   @max_lvl = max_lvl, 
+   @emp_lvl = i.job_lvl,
+   @job_id = i.job_id
+FROM employee e INNER JOIN inserted i ON e.emp_id = i.emp_id 
+   JOIN jobs j ON j.job_id = i.job_id
+IF (@job_id = 1) and (@emp_lvl &lt;&gt; 10) 
+BEGIN
+   RAISERROR ('Job id 1 expects the default level of 10.', 16, 1)
+   ROLLBACK TRANSACTION
+END
+ELSE
+IF NOT (@emp_lvl BETWEEN @min_lvl AND @max_lvl)
+BEGIN
+   RAISERROR ('The level for job_id:%d should be between %d and %d.',
+      16, 1, @job_id, @min_lvl, @max_lvl)
+   ROLLBACK TRANSACTION
+END
+</code></pre>
+",2257,Espo,2257,Espo,2008-09-02T06:00:40.897,2008-09-02T06:00:40.897,,,,0,,CC BY-SA 2.5,38890,,
+38898,2,,2008-09-02T05:43:14.420,5,,"<p>The real questions are:</p>
+
+<ul>
+<li>What are the business rules and user stories behind a user? </li>
+<li>What are the business rules and user stories behind an employee? </li>
+<li>What are the business rules and user stories behind a member?</li>
+</ul>
+
+<p>These can be three completely unrelated entities or not, and that will determine whether your first or second design will work, or if another completely different design is in order.</p>
+",372,Jon Limjap,,,,2008-09-02T05:43:14.420,,,,0,,CC BY-SA 2.5,38820,,
+38900,2,,2008-09-02T05:43:32.263,1,,"<p>You might try a log viewer; this basically just lets you look at the transactions in the transaction log, so you should be able to find the statement that updated the row in question.  I wouldn't recommend this as a production-level auditing strategy, but I've found it to be useful in a pinch.</p>
+
+<p>Here's one I've used; it's free and (only) works w/ SQL Server 2000.</p>
+
+<p><a href=""http://www.red-gate.com/products/SQL_Log_Rescue/index.htm"" rel=""nofollow noreferrer"">http://www.red-gate.com/products/SQL_Log_Rescue/index.htm</a></p>
+",4154,Matt,,,,2008-09-02T05:43:32.263,,,,0,,CC BY-SA 2.5,2809,,
+38901,1,38915,2008-09-02T05:43:40.470,2,290,"<p>I'm using the RESTful authentication Rails plugin for an app I'm developing.
+I'm having a strange issue I can't get to the bottom of.
+Essentially, the first time I log into the app after a period of inactivity (the app is deployed in production, but only being used by me), I will be brought to a 404 page, but if I go back to the home page and log in again, everything works according to plan.
+Any ideas?</p>
+",2293,Bryan Woods,268,Vincent Robert,2008-11-28T18:11:09.900,2009-07-01T06:49:40.650,Strange Rails Authentication Issue,|ruby-on-rails|ruby|authentication|rest|plugins|,2,0,,CC BY-SA 2.5,,,
+38903,2,,2008-09-02T05:45:35.067,30,,"<p>I recommend the Apache License (specifically, version 2).  It is not a “copy left” license and it addresses several matters that are important to established companies and their lawyers.</p>
+
+<p>“Copy left” is the philosophy of the free software foundation requiring anything incorporating the licensed opens source code to also be licensed as open source.  That philosophy is regarded as poison by established companies that want to keep their products proprietary.</p>
+
+<p>Aside from not having “copy left” provisions, the Apache license specifically addresses the grant of rights from project contributors and it expressly addresses the fact that modern companies are typically made up for more than one legal entity (for example, a parent company and its subsidiaries).  Most open source licenses don’t address these points.</p>
+
+<p>Whatever license you choose, if you want your code to be “corporate friendly,” in the sense that you want it to be incorporated into commercial, non-open source products, it is essential that you avoid GPL and other “copy left” type licenses.  While it would be best to consult with your own lawyer before investing time or money in a project for which this is an important factor, a quick shorthand for licenses that are and are not “copy left” can be found on the Free Software Foundation’s website.  They identify which licenses they don’t find meet their standards as “copy left.”  The ones FSF rejects are most likely the ones that will be corporate friendly in this sense.</p>
+
+<p>(Although the question didn’t ask this, it is worth mentioning that, with very few exceptions, even GPL and other “copy left” type licenses are perfectly corporate friendly if they are only used internally by the commercial entities and not incorporated into their products.)</p>
+",4089,Will M,,,,2008-09-02T05:45:35.067,,,,4,,CC BY-SA 2.5,28530,,
+38905,2,,2008-09-02T05:46:09.577,12,,"<p>I don't think composition is always better than inheritance (just usually). If Employee and Member really are Users, and they are mutually exclusive, then the first design is better. Consider the scenario where you need to access the UserName of an Employee. Using the second design you would have: </p>
+
+<pre><code>myEmployee.UserInfo.UserName
+</code></pre>
+
+<p>which is bad (law of Demeter), so you would refactor to:</p>
+
+<pre><code>myEmployee.UserName
+</code></pre>
+
+<p>which requires a small method on Employee to delegate to the User object. All of which is avoided by the first design.</p>
+",2785,liammclennan,,,,2008-09-02T05:46:09.577,,,,0,,CC BY-SA 2.5,38820,,
+38907,1,39022,2008-09-02T05:46:42.927,6,533,"<p>I'm developing an Eclipse plug-in, based on a bunch of core Eclipse plug-ins like SWT, JDT, GEF and others. </p>
+
+<p>I need my plug-in to be compatible with Eclipse 3.3, since many potential customers are still using it. However, personally I like the new features in Eclipse 3.4 and would like to use it for my development. This means I need PDE to reference 3.3 code and, when debug, execute a 3.3 instance.</p>
+
+<p>Any tips on how this can be achieved?</p>
+
+<p>Thanks.</p>
+",2823,zvikico,15352,Craig Angus,2008-10-19T22:05:46.510,2009-05-19T10:30:21.770,"Developing on Eclipse 3.4, running on Eclipse 3.3",|eclipse|eclipse-pde|eclipse-3.4|eclipse-3.3|,3,0,,CC BY-SA 2.5,,,
+38909,2,,2008-09-02T05:49:34.997,1,,"<p>The only way I was able to do this was to use Windows Environment Variables. You can specify things like connection strings and user preferences in environment variables, and then pick up those environment variables from your SSIS Task.</p>
+",372,Jon Limjap,,,,2008-09-02T05:49:34.997,,,,0,,CC BY-SA 2.5,38766,,
+38911,2,,2008-09-02T06:03:55.913,3,,"<p>Is this in low memory conditions? If so it might be that new is returning <code>NULL</code> rather than throwing std::bad_alloc. Older <code>VC++</code> compilers didn't properly implement this.  There is an article about <a href=""http://msdn.microsoft.com/en-us/magazine/cc164087.aspx"" rel=""nofollow noreferrer"">Legacy memory allocation failures</a> crashing <code>STL</code> apps built with <code>VC6</code>.  </p>
+",3892,Steve Steiner,395659,,2013-02-07T12:34:24.123,2013-02-07T12:34:24.123,,,,1,,CC BY-SA 3.0,1069,,
+38914,2,,2008-09-02T06:08:54.090,-2,,"<p>You have a $1000 operating system license and you're going to put it on ~$1100 worth of hardware purchased at Fry's and presumably put together by yourself?</p>
+",3869,,,,,2008-09-02T06:08:54.090,,,,0,,CC BY-SA 2.5,38861,,
+38915,2,,2008-09-02T06:09:25.010,2,,"<p>Please check your routes.</p>
+
+<p>Not all routes are created equally. Routes have priority defined by the order of appearance of the routes in the config/routes.rb file. The priority goes from top to bottom. The last route in that file is at the lowest priority and will be applied last. If no route matches, <strong>404</strong> is returned.</p>
+
+<p>More info: <a href=""http://api.rubyonrails.org/classes/ActionController/Routing.html"" rel=""nofollow noreferrer"">http://api.rubyonrails.org/classes/ActionController/Routing.html</a></p>
+",2257,Espo,2257,,2009-07-01T06:49:40.650,2009-07-01T06:49:40.650,,,,0,,CC BY-SA 2.5,38901,,
+38916,2,,2008-09-02T06:10:58.127,169,,"<p>The growing complexity of this answer over time, and the many hacks required, probably ought to caution you against doing this at all. It's relying on undocumented internal implementation details of the admin, is likely to break again in future versions of Django, and is no easier to implement than just finding another JS calendar widget and using that.</p>
+<p>That said, here's what you have to do if you're determined to make this work:</p>
+<ol>
+<li><p>Define your own <code>ModelForm</code> subclass for your model (best to put it in forms.py in your app), and tell it to use the <code>AdminDateWidget</code> / <code>AdminTimeWidget</code> / <code>AdminSplitDateTime</code> (replace 'mydate' etc with the proper field names from your model):</p>
+<pre><code> from django import forms
+ from my_app.models import Product
+ from django.contrib.admin import widgets                                       
+
+ class ProductForm(forms.ModelForm):
+     class Meta:
+         model = Product
+     def __init__(self, *args, **kwargs):
+         super(ProductForm, self).__init__(*args, **kwargs)
+         self.fields['mydate'].widget = widgets.AdminDateWidget()
+         self.fields['mytime'].widget = widgets.AdminTimeWidget()
+         self.fields['mydatetime'].widget = widgets.AdminSplitDateTime()
+</code></pre>
+</li>
+<li><p>Change your URLconf to pass <code>'form_class': ProductForm</code> instead of <code>'model': Product</code> to the generic <code>create_object</code> view (that'll mean <code>from my_app.forms import ProductForm</code> instead of <code>from my_app.models import Product</code>, of course).</p>
+</li>
+<li><p>In the head of your template, include <code>{{ form.media }}</code> to output the links to the Javascript files.</p>
+</li>
+<li><p>And the hacky part: the admin date/time widgets presume that the i18n JS stuff has been loaded, and also require core.js, but don't provide either one automatically.  So in your template above <code>{{ form.media }}</code> you'll need:</p>
+<pre><code> &lt;script type=&quot;text/javascript&quot; src=&quot;/my_admin/jsi18n/&quot;&gt;&lt;/script&gt;
+ &lt;script type=&quot;text/javascript&quot; src=&quot;/media/admin/js/core.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+</li>
+</ol>
+<p>You may also wish to use the following admin CSS (thanks <a href=""https://stackoverflow.com/questions/38601/using-django-time-date-widgets-in-custom-form/719583#719583"">Alex</a> for mentioning this):</p>
+<pre><code>    &lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;/media/admin/css/forms.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;/media/admin/css/base.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;/media/admin/css/global.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;/media/admin/css/widgets.css&quot;/&gt;
+</code></pre>
+<p>This implies that Django's admin media (<code>ADMIN_MEDIA_PREFIX</code>) is at /media/admin/ - you can change that for your setup.  Ideally you'd use a context processor to pass this values to your template instead of hardcoding it, but that's beyond the scope of this question.</p>
+<p>This also requires that the URL /my_admin/jsi18n/ be manually wired up to the django.views.i18n.javascript_catalog view (or null_javascript_catalog if you aren't using I18N).  You have to do this yourself instead of going through the admin application so it's accessible regardless of whether you're logged into the admin (thanks <a href=""https://stackoverflow.com/questions/38601/using-django-time-date-widgets-in-custom-form/408230#408230"">Jeremy</a> for pointing this out).  Sample code for your URLconf:</p>
+<pre><code>(r'^my_admin/jsi18n', 'django.views.i18n.javascript_catalog'),
+</code></pre>
+<p>Lastly, if you are using Django 1.2 or later, you need some additional code in your template to help the widgets find their media:</p>
+<pre><code>{% load adminmedia %} /* At the top of the template. */
+
+/* In the head section of the template. */
+&lt;script type=&quot;text/javascript&quot;&gt;
+window.__admin_media_prefix__ = &quot;{% filter escapejs %}{% admin_media_prefix %}{% endfilter %}&quot;;
+&lt;/script&gt;
+</code></pre>
+<p>Thanks <a href=""https://stackoverflow.com/questions/38601/using-django-time-date-widgets-in-custom-form/2818128#2818128"">lupefiasco</a> for this addition.</p>
+",3207,Carl Meyer,4720018,Carl Meyer,2021-09-08T17:18:55.470,2021-09-08T17:18:55.470,,,,11,,CC BY-SA 4.0,38601,,
+38919,2,,2008-09-02T06:12:21.523,2,,"<p>Option 2 is the correct answer, unless you have a really good reason to add a surrogate numeric key (which you have done in option 1).</p>
+
+<p>Surrogate numeric key columns are not 'primary keys'. Primary keys are technically one of the combination of columns that uniquely identify a record within a table. </p>
+
+<p>Anyone building a database should read this article <a href=""http://it.toolbox.com/blogs/database-soup/primary-keyvil-part-i-7327"" rel=""nofollow noreferrer"">http://it.toolbox.com/blogs/database-soup/primary-keyvil-part-i-7327</a> by Josh Berkus to understand the difference between surrogate numeric key columns and primary keys.</p>
+
+<p>In my experience the only real reason to add a surrogate numeric key to your table is if your primary key is a compound key and needs to be used as a foreign key reference in another table. Only then should you even think to add an extra column to the table.</p>
+
+<p>Whenever I see a database structure where every table has an 'id' column the chances are it has been designed by someone who doesn't appreciate the relational model and it will invariably display one or more of the problems identified in Josh's article.</p>
+",2661,andy47,,,,2008-09-02T06:12:21.523,,,,0,,CC BY-SA 2.5,38870,,
+38920,1,38978,2008-09-02T06:15:57.210,2,13531,"<p>I'm getting this problem:</p>
+
+<pre><code>PHP Warning: mail() [function.mail]: SMTP server response: 550 5.7.1 Unable to relay for chris.mahan@gmail.com in c:\inetpub\wwwroot\mailtest.php on line 12 
+</code></pre>
+
+<p>from this script:</p>
+
+<pre><code>&lt;?php
+$to = ""chris.mahan@gmail.com"";
+$subject = ""test"";
+$body = ""this is a test"";
+
+if (mail($to, $subject, $body)){
+    echo ""mail sent"";
+}
+else {
+    echo ""problem"";
+}
+?&gt;
+</code></pre>
+
+<p>section from php.ini on the server:</p>
+
+<pre><code>[mail function]
+; For Win32 only.
+SMTP = server.domain.com; for Win32 only
+smtp_port = 25
+
+; For Win32 only.
+sendmail_from = support@domain.com
+; For Unix only.  You may supply arguments as well (default: ""sendmail -t -i"").
+;sendmail_path =
+</code></pre>
+
+<p>(note that ""server"" and ""domain"" refer accurately to the actual server and domain name)</p>
+
+<p>In IIS, SMTP is running. Under <code>""Access""</code> tab, <code>""Relay""</code> button, the Select which computers may relay through this virtual server is set to <code>checkbox ""only the list below""</code> and on the list is <code>""127.0.0.1(xxx.xxx.xxx.xxx)"" (x's representing actual server IP address).</code></p>
+
+<p>Server is running <code>Windows Server 2003 Service Pack 2</code>, fully patched as of 5 PM Sept 1st 2008. I assume it is running <code>IIS7</code> (how to check?).</p>
+
+<p>Any ideas?</p>
+
+<p>In reponse to <a href=""https://stackoverflow.com/users/2257/espo"">Espo</a>: This machine is hosted at a datacenter. We do not want to use a gmail account (were doing it, want to move away from that). Windows server 2003 comes with its own SMTP server.</p>
+
+<p>Update: Per Yaakov Ellis' advice, I dropped all relay restrictions and added the server  IP to the allowed list (using the reverse DNS button provided) and the thing started working.</p>
+
+<p>Thanks to both Espo and Yaakov for helping me out.</p>
+",479,Christopher Mahan,-1,Christopher Mahan,2017-05-23T11:58:48.170,2015-06-13T12:30:18.963,"php mail() not working windows 2003, IIS SMTP",|php|iis|smtp|,5,0,0,CC BY-SA 3.0,,,
+38921,2,,2008-09-02T06:16:07.240,2,,"<p>Hardware's generally pretty OS-agnostic (at least in terms of Windows flavors) these days. Your only concern is getting drivers for other devices (scanners, printers, IR remotes) that won't work on 64bit and/or won't work on ""Server"" OSes. Online backup software like Mozy generally won't even install on a Server OS, so it depends on what you're going to use it for.</p>
+
+<p>That said, if you're just going to use it for a home machine, then without even looking at the hardware list Jeff put together, I'd be confident in saying it'll probably work just fine.</p>
+",2072,Bremen,,,,2008-09-02T06:16:07.240,,,,0,,CC BY-SA 2.5,38861,,
+38922,1,40015,2008-09-02T06:17:20.310,0,279,"<p>I have a rails application where each user has a separate database. (taking Joel Spolsky's advice on this). I want to run DB migrations from the rails application to create a new database and tables for this user. </p>
+
+<p>What is the easiest way to do this? </p>
+
+<p>Maybe the db migration is not the best for this type of thing. Thanks!</p>
+
+<hr>
+
+<p>It would be nice if it could be a completely automated process. The following process would be ideal.</p>
+
+<ol>
+<li>A user signs up on our site to use this web app</li>
+<li>Migrations are run to create this users database and get tables setup correctly</li>
+</ol>
+
+<p>Is there a way of calling a rake task from a ruby application?</p>
+",2737,Kevin Kaske,1380867,,2017-12-13T18:13:55.823,2017-12-13T18:13:55.823,Running DB Migrations from application,|ruby-on-rails|,3,0,,CC BY-SA 3.0,,,
+38923,2,,2008-09-02T06:17:59.577,1,,"<p>You are using the wrong SMTP-server. If you you are only going to send emails to your gmail-account, have a look at my answer <a href=""https://stackoverflow.com/questions/29988/how-to-send-email-from-a-program-without-using-a-preexisting-account#30001"">here</a>.</p>
+
+<p>If you also need to send email to other accounts, ask you ISP for your SMTP-details.</p>
+
+<p>EDIT: I think it is always better to use the ISP SMTP-server as they (should) have people monitoring the mail-queues, checking for exploits and updating the mail-software. If you business is developing web-applications it is almost always best to stick with what you do, and let other people do their stuff (eg running mailservers).</p>
+
+<p>If you still for some reason want to use you local SMTP server, the first thing would be to rule out the php-part. Try folowing <a href=""http://support.microsoft.com/kb/153119"" rel=""nofollow noreferrer"">KB153119</a> and then check you SMTPServer IISlog for errors.</p>
+
+<p>EDIT2:
+That KB-article says it is for exchange, but the same commands are used for other SMTP-servers (including IIS) as well, so please try and see if you can send mails using the examples from the article.</p>
+",2257,Espo,-1,Espo,2017-05-23T12:19:34.457,2008-09-02T12:57:36.607,,,,0,,CC BY-SA 2.5,38920,,
+38924,2,,2008-09-02T06:18:34.380,4,,"<p>Sessions are tied to the server <strong>AND</strong> the domain. Using frameset across domain will cause all kind of breakage because that's just not how it was designed to do. </p>
+
+<p>Try using apache mod rewrite to create a ""passthrough redirection"", the ""<strong>proxy</strong>"" flag ([P]) in the rule is the magic flag that you need</p>
+
+<p>Documentation at  <a href=""http://httpd.apache.org/docs/1.3/mod/mod_rewrite.html"" rel=""nofollow noreferrer"">http://httpd.apache.org/docs/1.3/mod/mod_rewrite.html</a></p>
+",2976,paan,,,,2008-09-02T06:18:34.380,,,,0,,CC BY-SA 2.5,38370,,
+38925,2,,2008-09-02T06:18:47.423,0,,"<p><em>Inside OLE</em> from Craig Brockschmidt probably has the best coverage on monikers. If you want to dig a little deeper into this topic, I'd recommend getting this book. It is also contained on the MSDN disk that came along with VS 6.0, in case you still have that.</p>
+",,JP,,,,2008-09-02T06:18:47.423,,,,0,,CC BY-SA 2.5,4638,,
+38926,2,,2008-09-02T06:20:08.247,0,,"<p>I use:</p>
+<ul>
+<li><kbd>CTRL</kbd>-<kbd>F2</kbd> toggle bookmark</li>
+<li><kbd>F2</kbd> next bookmark</li>
+<li><kbd>SHIFT</kbd>-<kbd>F2</kbd> previous bookmark</li>
+<li><kbd>CTRL</kbd>-<kbd>SHIFT</kbd>-<kbd>F2</kbd>  clear all bookmarks</li>
+</ul>
+<p>BTW, after using Visual Studio for years I just found about a couple of months ago that you can press ALT and drag mouse to mark a column or a square.</p>
+",2703,,9454010,,2021-06-12T20:46:14.863,2021-06-12T20:46:14.863,,,,0,,CC BY-SA 4.0,38784,,
+38927,2,,2008-09-02T06:27:10.537,1,,"<p>We use seperate configuration files for each user. So in the config/ dir we would have roo.database.yml which would connect to my personal database, and I would  copy that over the database.yml file that is used by rails.</p>
+
+<p>We were thinking of expanding the rails Rakefile so we could specify the developer as a environment variable, which would then select a specfic datbase configuration, allowing us to only have one database.yml file. We haven't done this though as the above method works well enough.</p>
+",716,roo,,,,2008-09-02T06:27:10.537,,,,0,,CC BY-SA 2.5,38922,,
+38928,2,,2008-09-02T06:30:44.850,1,,"<p>What sort of constraints?  I'm guessing foreign key constraints, since you imply that deleting a row might violate the constraint.  If that's the case, it seems like you don't really need a constraint per se, since you're not concerned with referential integrity.</p>
+
+<p>Without knowing more about your specific situation, I would echo the intent of the other posters, which seems to be ""enforce the insert requirements in your data access layer"".  However, I'd quibble with their implementations.  A trigger seems like overkill and any competent DBA should sternly rap you on the knuckles with a wooden ruler for trying to use a cursor to perform a simple insert.  A stored procedure should suffice.</p>
+",4154,Matt,,,,2008-09-02T06:30:44.850,,,,0,,CC BY-SA 2.5,38890,,
+38930,2,,2008-09-02T06:31:04.663,2,,"<p>I believe that 6 of the 9 licenses on the OSI's list of ""Licenses that are popular and widely used or with strong communities"" meet your criterion: Apache, BSD, MIT, Mozilla, CPL, and Eclipse. The Mozilla license and CPL (the Common Public License) have language concerning patents that might make them more attractive to corporations.</p>
+
+<p><a href=""http://www.opensource.org/licenses/category"" rel=""nofollow noreferrer"">See here</a> for more information. </p>
+",1412,Chris Conway,1412,Chris Conway,2008-09-02T06:44:59.903,2008-09-02T06:44:59.903,,,,0,,CC BY-SA 2.5,28530,,
+38931,2,,2008-09-02T06:34:34.857,1,,"<p>For quite some time I've been using <a href=""http://www.tobias-jung.de/seekingprofont/"" rel=""nofollow noreferrer"">ProFont</a>, mainly because it allows a lot of lines fit into a given height (a lot more than say Consolas or others). Consolas is not bad either, though...</p>
+",4158,VdK,,,,2008-09-02T06:34:34.857,,,,0,,CC BY-SA 2.5,4689,2008-09-19T22:36:21.473,
+38932,2,,2008-09-02T06:35:40.610,7,,"<p>CTRL-D then type "">of "" then file name.  If the standard toolbar is up crtl-d put you in find combobox and there is now a dropdown with files in your solution that match the start of the filename you typed. Pick one and it will open it.  This alternative to the open filedialog is awesome for big solutions with lots of directories.</p>
+",3892,Steve Steiner,,,,2008-09-02T06:35:40.610,,,,1,,CC BY-SA 2.5,100420,2009-09-05T12:26:04.137,
+38934,1,,2008-09-02T06:38:18.420,20,26667,"<p>How to take screenshot programmically of desktop area in Mac OS X ?</p>
+",3911,pirho,,,,2014-11-11T17:59:49.710,How to take screenshot in Mac OS X using Cocoa or C++,|c++|cocoa|macos|,6,0,0,CC BY-SA 2.5,,,
+38935,2,,2008-09-02T06:39:13.660,26,,"<p>C# Lookup:</p>
+
+<p>Nothing to calculate really, just look it up. To extend it,add another 8 numbers to the table and 64 bit integers are at at their limit. Beyond that, a BigNum class is called for. </p>
+
+<pre><code>public static int Factorial(int f)
+{ 
+    if (f&lt;0 || f&gt;12)
+    {
+        throw new ArgumentException(""Out of range for integer factorial"");
+    }
+    int [] fact={1,1,2,6,24,120,720,5040,40320,362880,3628800,
+                 39916800,479001600};
+    return fact[f];
+}
+</code></pre>
+",224,vzczc,,,,2008-09-02T06:39:13.660,,,,2,,CC BY-SA 2.5,23930,2008-09-19T07:14:59.840,
+38936,2,,2008-09-02T06:41:20.143,2,,"<p>As you say, there's no Adobe-created way to do this, but you might have better luck with <a href=""http://www.multidmedia.com/"" rel=""nofollow noreferrer"">Zinc</a>, it is similar to AIR but provides real OS integration of Flash-based applications. Look though the <a href=""http://www.multidmedia.com/support/livedocs/"" rel=""nofollow noreferrer"">API docs</a>, there should be something there.</p>
+",1109,Theo,,,,2008-09-02T06:41:20.143,,,,0,,CC BY-SA 2.5,38651,,
+38937,2,,2008-09-02T06:49:56.973,0,,"<p>Here's an old blog article on some of the <a href=""http://blogs.msdn.com/stevejs/default.aspx?p=2"" rel=""nofollow noreferrer"">hidden debugger features in the expression evaluators</a>. </p>
+",3892,Steve Steiner,,,,2008-09-02T06:49:56.973,,,,0,,CC BY-SA 2.5,100420,2009-09-05T12:26:04.137,
+38940,1,38942,2008-09-02T06:50:58.233,4,2032,"<p>If I've got a table containing Field1 and Field2 can I generate a new field in the select statement? For example, a normal query would be:</p>
+
+<pre><code>SELECT Field1, Field2 FROM Table 
+</code></pre>
+
+<p>And I want to also create Field3 and have that returned in the resultset... something along the lines of this would be ideal:</p>
+
+<pre><code>SELECT Field1, Field2, Field3 = 'Value' FROM Table
+</code></pre>
+
+<p>Is this possible at all?</p>
+",393028,James Inman,1293,Jason,2008-09-02T07:24:11.960,2009-02-17T05:34:34.317,Generate field in MySQL SELECT,|sql|mysql|,2,0,0,CC BY-SA 2.5,,,
+38942,2,,2008-09-02T06:53:23.487,12,,"<pre><code>SELECT Field1, Field2, 'Value' Field3 FROM Table
+</code></pre>
+
+<p>or for clarity</p>
+
+<pre><code>SELECT Field1, Field2, 'Value' AS Field3 FROM Table
+</code></pre>
+",257,Josh,,,,2008-09-02T06:53:23.487,,,,0,,CC BY-SA 2.5,38940,,
+38944,2,,2008-09-02T06:54:00.130,5,,"<p>Yes - it's very possible, in fact you almost had it!
+Try:</p>
+
+<pre><code>SELECT Field1, Field2, 'Value' AS `Field3` FROM Table
+</code></pre>
+",908,Whisk,,,,2008-09-02T06:54:00.130,,,,0,,CC BY-SA 2.5,38940,,
+38945,2,,2008-09-02T06:54:53.293,2,,"<p>I prefer a mix of the techinques used by Josh and Mark Harrison:</p>
+
+<p>Two tables, one with the data of the Person and other with the hierarchichal info (person_id, parent_id [, mother_id]) if the PK of this table is person_id, you have a simple tree with only one parent by node (which makes sense in this case, but not in other cases like accounting accounts)</p>
+
+<p>This hiarchy table can be transversed by recursive procedures or if your DB supports it by sentences like SELECT... BY PRIOR (Oracle).</p>
+
+<p>Other posibility is if you know the max deep of the hierarchy data you want to mantain is use a single table with a set of columns per level of hierarchy</p>
+",518,Telcontar,,,,2008-09-02T06:54:53.293,,,,0,,CC BY-SA 2.5,38801,,
+38947,2,,2008-09-02T06:57:24.473,0,,"<p>@Espo: I'll do that re KB153119. Thanks.</p>
+
+<p>About the mail server: I hear you. </p>
+
+<p>I'll update when I uncover more.</p>
+",479,Christopher Mahan,,,,2008-09-02T06:57:24.473,,,,0,,CC BY-SA 2.5,38920,,
+38948,1,,2008-09-02T06:57:32.227,2,635,"<p>Can I use <a href=""http://struts.apache.org/"" rel=""nofollow noreferrer"">Struts</a> as a backend and PHP as front end for a web application? If yes, what may be the implications.</p>
+",,moksha,472792,,2012-11-25T18:15:19.640,2012-11-25T18:15:29.250,PHP and Java EE Backend,|php|struts|,4,3,0,CC BY-SA 3.0,,,
+38949,1,38956,2008-09-02T06:58:34.830,5,1016,"<p>I find that getting Unicode support in my cross-platform apps a real pain in the butt.</p>
+
+<p>I need strings that can go from C code, to a database, to a Java application and into a Perl module.  Each of these use a different Unicode encodings (UTF8, UTF16) or some other code page.  The biggest thing that I need is a cross-platform way of doing conversions.</p>
+
+<p>What kind of tools, libraries or techniques do people use to make handling these things easier?</p>
+",3935,Erik,527702,,2011-03-31T08:50:12.483,2022-04-10T11:08:31.527,cross platform unicode support,|java|c|perl|unicode|cross-platform|,4,0,,CC BY-SA 2.5,,,
+38954,2,,2008-09-02T07:08:53.200,0,,"<p>running traceroute to some public site will show you.  Of course, there may be more than one interface that would get you there.</p>
+",116,Mark Harrison,,,,2008-09-02T07:08:53.200,,,,0,,CC BY-SA 2.5,38864,,
+38955,1,38981,2008-09-02T07:11:40.867,1,836,"<p>Assume java 1.6 and leopard. Ideally, it would also be nice to get a list of all supported resolutions and the current resolution. If this isn't possible in java, is there some way to do it that could be called from java?</p>
+",85,Paul Wicks,918414,,2013-02-03T05:32:00.660,2013-02-03T05:32:00.660,Is it possible to get the maximum supported resolution of a connected display in os x from java?,|java|macos|osx-leopard|resolutions|,1,0,,CC BY-SA 3.0,,,
+38956,2,,2008-09-02T07:12:49.150,4,,"<p>Have a look at this: <a href=""http://www.icu-project.org/"" rel=""nofollow noreferrer"" title=""International Components for Unicode"">http://www.icu-project.org/</a></p>
+",4097,Sebastian,,,,2008-09-02T07:12:49.150,,,,0,,CC BY-SA 2.5,38949,,
+38960,1,38962,2008-09-02T07:18:48.120,242,343780,"<p>I would like to test a string containing a path to a file for existence of that file (something like the <code>-e</code> test in Perl or the <code>os.path.exists()</code> in Python) in C#.</p>
+",2260,Daren Thomas,2260,,2012-12-21T10:46:20.307,2022-12-30T16:47:36.667,How to find out if a file exists in C# / .NET?,|c#|.net|io|,6,0,0,CC BY-SA 3.0,,,
+38961,2,,2008-09-02T07:19:46.073,0,,"<p>@Espo, the article in question relates to Exchange servers, not IIS7.0 SMTP server.</p>
+
+<p>From the summary: This article describes how to telnet to port 25 on a computer that runs Simple Mail Transfer Protocol (SMTP) services to troubleshoot SMTP communication problems. The information in this article, including error messages, only applies to issues when attempting to resolve SMTP communication issues with Microsoft Exchange-based servers and is not intended for general troubleshooting purposes.</p>
+",479,Christopher Mahan,,,,2008-09-02T07:19:46.073,,,,0,,CC BY-SA 2.5,38920,,
+38962,2,,2008-09-02T07:19:51.190,370,,"<p>Use:</p>
+
+<pre><code>File.Exists(path)
+</code></pre>
+
+<p>MSDN: <a href=""http://msdn.microsoft.com/en-us/library/system.io.file.exists.aspx"" rel=""noreferrer"">http://msdn.microsoft.com/en-us/library/system.io.file.exists.aspx</a></p>
+
+<p>Edit: In System.IO</p>
+",3641,Daniel Jennings,3641,Daniel Jennings,2008-09-02T07:24:55.360,2008-09-02T07:24:55.360,,,,7,,CC BY-SA 2.5,38960,,
+38965,2,,2008-09-02T07:20:58.020,6,,"<p>Im my experience I had to manage both situations: images stored in database and images on the file system with path stored in db.</p>
+
+<p>The first solution, images in database, is somewhat ""cleaner"" as your data access layer will have to deal only with database objects; but this is good only when you have to deal with low numbers. </p>
+
+<p>Obviously database access performance when you deal with binary large objects is degrading, and the database dimensions will grow a lot, causing again performance loss... and normally database space is much more expensive than file system space.</p>
+
+<p>On the other hand having large binary objects stored in file system will cause you to have backup plans that have to consider both database and file system, and this can be an issue for some systems. </p>
+
+<p>Another reason to go for file system is when you have to share your images data (or sounds, video, whatever) with third party access: in this days I'm developing a web app that uses images that have to be accessed from ""outside"" my web farm in such a way that a database access to retrieve binary data is simply impossible. So sometimes there are also design considerations that will drive you to a choice.</p>
+
+<p>Consider also, when making this choice, if you have to deal with permission and authentication when accessing binary objects: these requisites normally can be solved in an easier way when data are stored in db.</p>
+",1178,ila,96780,ila,2011-12-14T10:36:43.297,2011-12-14T10:36:43.297,,,,0,,CC BY-SA 3.0,3748,2008-10-02T23:33:46.863,
+38967,2,,2008-09-02T07:21:07.960,30,,"<p>System.IO.File.Exists(path)</p>
+
+<p><a href=""http://msdn.microsoft.com/en-us/library/system.io.file.exists.aspx"" rel=""noreferrer"">msdn</a></p>
+",3911,pirho,,,,2008-09-02T07:21:07.960,,,,0,,CC BY-SA 2.5,38960,,
+38971,2,,2008-09-02T07:22:11.997,78,,"<p><a href=""http://msdn.microsoft.com/en-us/library/system.io.file.exists.aspx"" rel=""noreferrer"">System.IO.File</a>:</p>
+
+<pre><code>using System.IO;
+
+if (File.Exists(path)) 
+{
+    Console.WriteLine(""file exists"");
+} 
+</code></pre>
+",720,Peter Hoffmann,3345644,,2016-12-30T18:27:36.977,2016-12-30T18:27:36.977,,,,0,,CC BY-SA 3.0,38960,,
+38972,2,,2008-09-02T07:22:45.100,0,,"<p>What do you mean by backend and and frontend?</p>
+
+<p>If you mean using Java for the admin side of your site and PHP for the part that the public will see then there is nothing stopping you.</p>
+
+<p>The implications are that you will have to maintain two applications in different languages.</p>
+",3431280,Hyposaurus,,,,2008-09-02T07:22:45.100,,,,0,,CC BY-SA 2.5,38948,,
+38973,2,,2008-09-02T07:23:09.700,3,,"<p>This isn't a direct answer to the question, because I feel it's already been answered above, however, one of the books that definitely had an impact on how I code is <a href=""http://www.bookpool.com/ss?qs=0201799405"" rel=""nofollow noreferrer"">Code Reading, Volume 1: The Open Source Perspective</a>.  </p>
+
+<p><a href=""http://g.bookpool.com/covers/405/0201799405_140_30O.gif"" rel=""nofollow noreferrer"">alt text http://g.bookpool.com/covers/405/0201799405_140_30O.gif</a></p>
+",,ricin,,,,2008-09-02T07:23:09.700,,,,0,,CC BY-SA 2.5,1711,2008-09-19T11:11:13.237,
+38976,2,,2008-09-02T07:25:45.577,2,,"<p>You should take a look at <strong><a href=""http://api.openoffice.org"" rel=""nofollow noreferrer"">Apache OpenOffice API</a></strong>. A project for creating an API for Open Office. A few languages they said to support are: C++, Java, Python, CLI, StarBasic, JavaScript and OLE.</p>
+
+<p><a href=""http://codesnippets.services.openoffice.org/Writer/Writer.MailMerge.snip"" rel=""nofollow noreferrer"">Java Example of a mailmerge in OpenOffice</a>.</p>
+",1633,Peter Stuifzand,234175,,2013-08-02T01:27:51.013,2013-08-02T01:27:51.013,,,,0,,CC BY-SA 3.0,38842,,
+38978,2,,2008-09-02T07:30:53.520,4,,"<p>Try removing the IP restrictions for Relaying in the SMTP server, and opening it up to all relays. If it works when this is set, then you know that the problem has to do with the original restrictions. In this case, it may be a DNS issue, or perhaps you had the wrong IP address listed.</p>
+",51,Yaakov Ellis,,,,2008-09-02T07:30:53.520,,,,0,,CC BY-SA 2.5,38920,,
+38980,2,,2008-09-02T07:33:19.630,4,,"<p>Here are  a few more resources you should check out:</p>
+
+<ol>
+<li><p>This DevExpress WinForms control: <a href=""http://www.devexpress.com/Products/NET/Controls/WinForms/Wizard/"" rel=""nofollow noreferrer"">http://www.devexpress.com/Products/NET/Controls/WinForms/Wizard/</a></p></li>
+<li><p>A home-grown wizards framework: <a href=""http://weblogs.asp.net/justin_rogers/articles/60155.aspx"" rel=""nofollow noreferrer"">http://weblogs.asp.net/justin_rogers/articles/60155.aspx</a></p></li>
+<li><p>A wizard framework by Shawn Wildermut part of the Chris Sells's Genghis framework: <a href=""http://www.sellsbrothers.com/tools/genghis/"" rel=""nofollow noreferrer"">http://www.sellsbrothers.com/tools/genghis/</a></p></li>
+</ol>
+",373,urini,,,,2008-09-02T07:33:19.630,,,,0,,CC BY-SA 2.5,38719,,
+38981,2,,2008-09-02T07:33:22.093,6,,"<pre><code>    GraphicsDevice[] devices = GraphicsEnvironment.getLocalGraphicsEnvironment()
+        .getScreenDevices();
+    for (int i = 0; i &lt; devices.length; i++) {
+        GraphicsDevice dev = devices[i];
+        System.out.println(""device "" + i);
+        DisplayMode[] modes = dev.getDisplayModes();
+        for (int j = 0; j &lt; modes.length; j++) {
+            DisplayMode m = modes[j];
+            System.out.println("" "" + j + "": "" + m.getWidth() + "" x "" + m.getHeight());
+        }
+    }
+</code></pre>
+
+<p>With this code you can determine the current resolution. On my system (SuSE linux) it does NOT output the possible resolutions. </p>
+
+<p>Seems to work an Mac and Windows.</p>
+",2554,Marcel,2554,Marcel,2008-09-17T15:21:15.447,2008-09-17T15:21:15.447,,,,1,,CC BY-SA 2.5,38955,,
+38985,2,,2008-09-02T07:40:10.410,10,,"<p><strong>For C#</strong>:</p>
+
+<ul>
+<li><a href=""http://www.microsoft.com/MSPress/books/6522.aspx"" rel=""nofollow noreferrer"">CLR via C#</a></li>
+</ul>
+
+<p><img src=""https://i.stack.imgur.com/jnzcr.gif"" alt=""enter image description here""></p>
+
+<ul>
+<li><a href=""http://www.manning.com/skeet/"" rel=""nofollow noreferrer"">C# in Depth</a></li>
+</ul>
+
+<p><img src=""https://i.stack.imgur.com/ZK0CR.jpg"" alt=""enter image description here""></p>
+",718,John,1219121,John,2012-04-02T07:43:09.847,2012-04-02T07:43:09.847,,,,1,,CC BY-SA 3.0,22873,2008-09-26T10:34:25.863,
+38986,2,,2008-09-02T07:43:01.197,3,,"<p>Stating your requirement/spec might help arrive at the 'best design'.<br>
+Your question is too 'subject-to-reader-interpretation' at the moment.</p>
+",1695,Gishu,,,,2008-09-02T07:43:01.197,,,,0,,CC BY-SA 2.5,38820,,
+38987,1,26853961,2008-09-02T07:44:30.227,6927,3305173,"<p>I want to merge two dictionaries into a new dictionary.</p>
+<pre><code>x = {'a': 1, 'b': 2}
+y = {'b': 3, 'c': 4}
+z = merge(x, y)
+
+&gt;&gt;&gt; z
+{'a': 1, 'b': 3, 'c': 4}
+</code></pre>
+<p>Whenever a key <code>k</code> is present in both dictionaries, only the value <code>y[k]</code> should be kept.</p>
+",3207,Carl Meyer,5323892,Carl Meyer,2023-02-12T07:03:18.347,2024-04-02T12:29:22.530,How do I merge two dictionaries in a single expression in Python?,|python|dictionary|merge|,43,0,0,CC BY-SA 4.0,,,
+38988,2,,2008-09-02T07:44:30.507,4,,"<p>Qt includes an example screenshot app in examples\desktop\screenshot. Qt works on a range of platforms, including MacOSX.</p>
+
+<p><a href=""http://trolltech.com/products/qt/"" rel=""nofollow noreferrer"">http://trolltech.com/products/qt/</a></p>
+",455552,Andy Brice,,,,2008-09-02T07:44:30.507,,,,0,,CC BY-SA 2.5,38934,,
+38989,2,,2008-09-02T07:49:27.360,100,,"<pre><code>x = {'a':1, 'b': 2}
+y = {'b':10, 'c': 11}
+z = dict(x.items() + y.items())
+print z
+</code></pre>
+
+<p>For items with keys in both dictionaries ('b'), you can control which one ends up in the output by putting that one last.</p>
+",893,Greg Hewgill,,,,2008-09-02T07:49:27.360,,,,2,,CC BY-SA 2.5,38987,,
+38990,2,,2008-09-02T07:50:12.600,1819,,"<p>In your case, you can do:</p>
+<pre class=""lang-py prettyprint-override""><code>z = dict(list(x.items()) + list(y.items()))
+</code></pre>
+<p>This will, as you want it, put the final dict in <code>z</code>, and make the value for key <code>b</code> be properly overridden by the second (<code>y</code>) dict's value:</p>
+<pre class=""lang-py prettyprint-override""><code>&gt;&gt;&gt; x = {'a': 1, 'b': 2}
+&gt;&gt;&gt; y = {'b': 10, 'c': 11}
+&gt;&gt;&gt; z = dict(list(x.items()) + list(y.items()))
+&gt;&gt;&gt; z
+{'a': 1, 'c': 11, 'b': 10}
+
+</code></pre>
+<p>If you use Python 2, you can even remove the <code>list()</code> calls. To create z:</p>
+<pre class=""lang-py prettyprint-override""><code>&gt;&gt;&gt; z = dict(x.items() + y.items())
+&gt;&gt;&gt; z
+{'a': 1, 'c': 11, 'b': 10}
+</code></pre>
+<p>If you use Python version 3.9.0a4 or greater, you can directly use:</p>
+<pre class=""lang-py prettyprint-override""><code>&gt;&gt;&gt; x = {'a': 1, 'b': 2}
+&gt;&gt;&gt; y = {'b': 10, 'c': 11}
+&gt;&gt;&gt; z = x | y
+&gt;&gt;&gt; z
+{'a': 1, 'c': 11, 'b': 10}
+</code></pre>
+",2900,Thomas Vander Stichele,19542956,,2023-03-02T16:18:04.183,2023-03-02T16:18:04.183,,,,2,,CC BY-SA 4.0,38987,,
+38991,2,,2008-09-02T07:54:57.707,2,,"<p>Here's a scenario you should think about:</p>
+
+<p>Composition (the 2nd example) is preferable if the same User can be both an Employee and a Member. Why? Because for two instances (Employee and Member) that represent the same User, if User data changes, you don't have to update it in two places. Only the User instance contains all the User information, and only it has to be updated. Since both Employee and Member classes contain the same User instance, they will automatically both contain the updated information.</p>
+",1772,Jonathan,,,,2008-09-02T07:54:57.707,,,,0,,CC BY-SA 2.5,38820,,
+38992,2,,2008-09-02T07:56:52.333,5,,"<p>Unfortunately, according to the Hibernate <a href=""http://www.hibernate.org/hib_docs/annotations/reference/en/html_single/#d0e939"" rel=""noreferrer"">documentation</a> ""Properties from superclasses not mapped as @MappedSuperclass are ignored."" I ran up against this too. My solution was to represent the desired inheritance through interfaces rather than the entity beans themselves.</p>
+
+<p>In your case, you could define the following:</p>
+
+<pre><code>public interface Problem {
+    public Person getPerson();
+}
+
+public interface UglyProblem extends Problem {
+}
+</code></pre>
+
+<p>Then implement these interfaces using an abstract superclass and two entity subclasses:</p>
+
+<pre><code>@MappedSuperclass
+public abstract class AbstractProblemImpl implements Problem {
+    @ManyToOne
+    private Person person;
+
+    public Person getPerson() {
+        return person;
+    }
+}
+
+@Entity
+public class ProblemImpl extends AbstractProblemImpl implements Problem {
+}
+
+@Entity
+public class UglyProblemImpl extends AbstractProblemImpl implements UglyProblem {
+}
+</code></pre>
+
+<p>As an added benefit, if you code using the interfaces rather than the actual entity beans that implement those interfaces, it makes it easier to change the underlying mappings later on (less risk of breaking compatibility).</p>
+",2783,David Crow,2783,David Crow,2008-09-02T08:04:11.757,2008-09-02T08:04:11.757,,,,0,,CC BY-SA 2.5,38057,,
+38993,1,39004,2008-09-02T08:05:43.420,4,2689,"<p>Here's a basic regex technique that I've never managed to remember. Let's say I'm using a fairly generic regex implementation (e.g., grep or grep -E). If I were to do a list of files and match any that end in either <code>.sty</code> or <code>.cls</code>, how would I do that?</p>
+",4161,wspr,858913,Will Robertson,2017-12-16T22:54:02.327,2017-12-16T22:54:02.327,Regex to match unique substrings,|regex|grep|,3,0,,CC BY-SA 3.0,,,
+38994,2,,2008-09-02T08:08:36.473,2,,"<pre><code>egrep ""\.sty$|\.cls$""
+</code></pre>
+",720,Peter Hoffmann,,,,2008-09-02T08:08:36.473,,,,0,,CC BY-SA 2.5,38993,,
+38998,1,39015,2008-09-02T08:09:24.253,21,1968,"<p>I'm an Information Architect and JavaScript developer by trade nowadays, but recently I've been getting back into back-end coding again.  And, whilst trying to get an HTML prototype integrated and working with our C#-based CMS, I've come to blows with our programmers over the HTML ID attributes being arbitrarily rewritten by .NET for form elements.</p>
+
+<p>I can understand the code-behind reasoning for .NET changing IDs, but the fact you can no longer use IDs when trying to develop e.g. jQuery enhanced interfaces is causing some friction.  What can I do to work around this?</p>
+
+<p>I've tried using the class attribute instead, but that's really crappy, not what it's meant for and doesn't get around that problem of .NET effectively changing rendered source on the fly.  It also means that CSS is less useful now and less efficient to create and maintain.</p>
+
+<p>Any tips or advice greatly appreciated--anything for a few less sleepless nights...</p>
+",3212,Wrestlevania,,,,2016-02-11T08:32:24.353,Can I stop .NET eating IDs?,|c#|.net|javascript|html|css|,10,0,0,CC BY-SA 2.5,,,
+39000,2,,2008-09-02T08:10:16.873,2,,"<p>This regex:<br>
+    \.(sty|cls)\z<br>
+will match any string ends with .sty or .cls<br>
+<strong>EDIT:</strong><br>
+for grep \z should be replaced with $ i.e.
+    \.(sty|cls)$
+as <a href=""https://stackoverflow.com/questions/38993/regex-to-match-unique-substrings#38995"">jelovirt</a> suggested.</p>
+",1196,aku,-1,,2017-05-23T10:32:50.377,2008-09-02T08:10:16.873,,,,0,,CC BY-SA 2.5,38993,,
+39002,2,,2008-09-02T08:13:06.883,0,,"<p>For Java EE 5 there's a separate tutorial <a href=""http://java.sun.com/javaee/5/docs/tutorial/doc/"" rel=""nofollow noreferrer"">JEE tutorial</a>. That's useful, as people often ask about persistence and xml binding in java.</p>
+",3666,e-bartek,,,,2008-09-02T08:13:06.883,,,,0,,CC BY-SA 2.5,22873,2008-09-26T10:34:25.863,
+39003,1,39034,2008-09-02T08:13:58.050,33,11786,"<p>If I have interface IFoo, and have several classes that implement it, what is the best/most elegant/cleverest way to test all those classes against the interface?</p>
+
+<p>I'd like to reduce test code duplication, but still 'stay true' to the principles of Unit testing.</p>
+
+<p>What would you consider best practice? I'm using NUnit, but I suppose examples from any Unit testing framework would be valid</p>
+",3024,Frep D-Oronge,,,,2018-08-02T14:21:46.613,NUnit - How to test all classes that implement a particular interface,|c#|.net|unit-testing|nunit|,6,0,0,CC BY-SA 2.5,,,
+39004,2,,2008-09-02T08:14:22.183,4,,"<pre><code>ls | grep -E ""\.(sty|cls)$""
+</code></pre>
+
+<ul>
+<li><code>\.</code> matches literally a <code>"".""</code> - an unescaped <code>.</code> matches any character</li>
+<li><code>(sty|cls)</code> - match <code>""sty""</code> or <code>""cls""</code> - the | is an <code>or</code> and the brackets limit the expression.</li>
+<li><code>$</code> forces the match to be at the end of the line</li>
+</ul>
+
+<p>Note, you want <code>grep -E</code> or <code>egrep</code>, not <code>grep -e</code> as that's a different option for lists of patterns.</p>
+",3171,Dave Webb,,,,2008-09-02T08:14:22.183,,,,0,,CC BY-SA 2.5,38993,,
+39005,2,,2008-09-02T08:14:40.093,-2,,"<p>If you consider REALbasic, this is extremely easy to do with RB and the MBS Plugins.  I've just written an application that does timed screenshots using RB and the MBS Plugins.  You can read about it here:  <a href=""http://tektalkin.blogspot.com/2008/08/screenaudit-for-mac-osx.html"" rel=""nofollow noreferrer"">http://tektalkin.blogspot.com/2008/08/screenaudit-for-mac-osx.html</a></p>
+",2981,stevechol,,,,2008-09-02T08:14:40.093,,,,0,,CC BY-SA 2.5,38934,,
+39006,1,39321,2008-09-02T08:14:54.833,1,5952,"<p>I'm running WAMP v2.0 on WindowsXP and I've got a bunch of virtual hosts setup in the http-vhosts.conf file.</p>
+
+<p>This was working, but in the last week whenever I try &amp; start WAMP I get this error in the event logs:</p>
+
+<blockquote>
+  <p>VirtualHost *:80 -- mixing * ports and
+  non-* ports with a NameVirtualHost
+  address is not supported, proceeding
+  with undefined results.</p>
+</blockquote>
+
+<p>and the server won't  start.  I can't think of what's changed.  </p>
+
+<p>I've copied the conf file below.</p>
+
+<pre><code>NameVirtualHost *
+&lt;VirtualHost *:80&gt;
+    ServerName dev.blog.slaven.net.au
+    ServerAlias dev.blog.slaven.net.au
+    ServerAdmin user@host.com
+    DocumentRoot ""c:/Project Data/OtherProjects/slaven.net.au/blog/"" 
+    ErrorLog ""logs/blog.slaven.localhost-error.log""
+    CustomLog ""logs/blog.slaven.localhost-access.log"" common
+
+    &lt;Directory ""c:/Project Data/OtherProjects/slaven.net.au/blog/""&gt;
+        Options Indexes FollowSymLinks MultiViews
+        AllowOverride all
+            Order allow,deny
+        Allow from all
+    &lt;/Directory&gt;
+&lt;/VirtualHost&gt;
+</code></pre>
+
+<p><strong>EDIT:</strong> I meant to add, if I change the NameVirtualHosts directive to specify a port, i.e</p>
+
+<pre><code>NameVirtualHost *:80
+</code></pre>
+
+<p>I get this error:</p>
+
+<blockquote>
+  <p>Only one usage of each socket address (protocol/network address/port) is normally permitted.  : make_sock: could not bind to address 0.0.0.0:80   </p>
+</blockquote>
+",2975,Glenn Slaven,1033581,Glenn Slaven,2017-08-06T09:15:26.093,2017-08-06T09:15:26.093,"Error: ""VirtualHost *:80 -- mixing * ports and non-* ports with a NameVirtualHost address is not supported, proceeding with undefined results""",|windows|apache|wamp|,2,0,,CC BY-SA 3.0,,,
+39007,1,39290,2008-09-02T08:15:20.793,4,1352,"<p>When editing XAML in VS2008 SP1, the editor is really slow. devenv process seems to be around at 40% CPU (the machine I’m using at the moment is only dual core, so that’s almost maxing out one core) most of the time. It spikes up a bit more when I switch to another XAML file. I do also have ReSharper installed, but I think I’d rather put up with the slowness than remove that :)</p>
+
+<p>Any suggestions on how I can speed things up a bit?</p>
+
+<p>Edited to add:
+I'm already using the Xaml only view, which did speed it up from what I remember - but it's still to sluggish. Also, the Xaml files aren't massive - only 100 to 200 lines.</p>
+",1367,Wilka,,user3850,2008-11-02T02:11:49.537,2021-06-14T22:30:57.393,Speeding up XAML editing in VS2008,|visual-studio-2008|xaml|,4,0,0,CC BY-SA 2.5,,,
+39008,2,,2008-09-02T08:16:43.207,0,,"<p>I don't use NUnit but I have tested C++ interfaces. I would first test a TestFoo class which is a basic implementation of it to make sure the generic stuff works. Then you just need to test the stuff that is unique to each interface.</p>
+",342,graham.reeds,,,,2008-09-02T08:16:43.207,,,,0,,CC BY-SA 2.5,39003,,
+39010,2,,2008-09-02T08:17:49.663,3,,"<p>I agree with the previous answers but I have one remark to add.
+If you want to add more information to the relation and allow more relations between the same two entities you need option one. </p>
+
+<p>For example if you want to track all the times user 1 has used widget 664 in the userwidget table the userid and widgetid isn't unique anymore.</p>
+",3320,Mendelt Siebenga,,,,2008-09-02T08:17:49.663,,,,0,,CC BY-SA 2.5,38870,,
+39011,2,,2008-09-02T08:18:15.777,8,,"<p>Also, I suggest you to use Google's <a href=""http://code.google.com/apis/ajaxlibs/documentation/"" rel=""noreferrer"">AJAX Libraries API</a> in order to load external libraries. </p>
+
+<p>It's a Google developer tool which bundle majors JavaScript libraries and make it easier to deploy, upgrade and make them lighter by always using compressed versions.</p>
+
+<p>Also, it make your project simpler and lighter because you don't need to download, copy and maintain theses libraries files in your project.</p>
+
+<p>Use it this way :</p>
+
+<pre><code>google.load(""jquery"", ""1.2.3"");
+google.load(""jqueryui"", ""1.5.2"");
+google.load(""prototype"", ""1.6"");
+google.load(""scriptaculous"", ""1.8.1"");
+google.load(""mootools"", ""1.11"");
+google.load(""dojo"", ""1.1.1"");
+</code></pre>
+",3122,paulgreg,,,,2008-09-02T08:18:15.777,,,,0,,CC BY-SA 2.5,15390,,
+39012,2,,2008-09-02T08:18:35.963,4,,"<p>You can extend .net controls and make them return actual id's when related properties are called.</p>
+
+<p>ClientID is the id attribute and UniqueID is the name attribute of html elements. So when you create a textbox like the following and using this instead of the textbox in framework, you make id and name attributes render as the same as the server-side id.</p>
+
+<pre><code>public class MyTextBox : TextBox
+{
+    public override string ClientID { get { return ID; } }
+    public override string UniqueID { get { return ID; } }
+}
+</code></pre>
+
+<p>To use this new user control, basically register this control as you would do for a custom user control (you can do is in web.config so you won't have to do it in all your pages):</p>
+
+<pre><code>&lt;%@ Register Assembly=""MyLibrary"" NameSpace=""MyLibrary.WebControls"" TagPrefix=""MyPrefix"" %&gt;
+</code></pre>
+
+<p>And use it like you would use a text box:</p>
+
+<pre><code>&lt;MyPrefix:MyTextBox ID=""sampleTextBox"" runat=""server"" /&gt;
+</code></pre>
+",31505,buyutec,31505,buyutec,2008-09-02T08:24:08.010,2008-09-02T08:24:08.010,,,,1,,CC BY-SA 2.5,38998,,
+39014,2,,2008-09-02T08:19:38.160,0,,"<p>Maybe you can edit the XAML file outside Visual Studio. Use tools like:</p>
+
+<ul>
+<li><a href=""http://blogs.msdn.com/llobo/archive/2008/08/25/xamlpadx-4-0.aspx"" rel=""nofollow noreferrer"">XamlPadX 4</a></li>
+<li><a href=""http://www.kaxaml.com/"" rel=""nofollow noreferrer"">Kaxaml</a></li>
+</ul>
+",718,John,,,,2008-09-02T08:19:38.160,,,,0,,CC BY-SA 2.5,39007,,
+39015,2,,2008-09-02T08:20:29.283,25,,"<p>The short answer is no, with webforms the id can always be rewritten depending on the nesting of the element.  You can get access to the id through the ClientID property, so you could set the ids into variables in a script at the end of the page/control then put them into jQuery.  </p>
+
+<p>something like this:</p>
+
+<pre><code>&lt;asp:button id=""ImAButton"" runat=""server""&gt;Click Me&lt;/asp:button&gt;
+
+&lt;script type=""text/javascript""&gt;
+var buttonId = ""&lt;%=ImAButton.ClientId%&gt;"";
+$(""#""+buttonId).bind('click', function() { alert('hi); });
+&lt;/script&gt;
+</code></pre>
+
+<p>It's a hack I know, but it will work.
+(I should note for the un-initiated, I'm using the Prototype $ get by id method there)</p>
+",2975,Glenn Slaven,722331,Glenn Slaven,2012-02-28T20:29:03.233,2012-02-28T20:29:03.233,,,,4,,CC BY-SA 3.0,38998,,
+39016,2,,2008-09-02T08:20:54.087,2,,"<p>Recently I have had a lot of success with SQL Server Service Broker which offers reliable, persisted asynchronous messaging out of the box with very little implementation pain.  </p>
+
+<ul>
+<li>It is quick to set up and as you learn more you can use some of the more advanced features.  </li>
+<li>Unknown to most, it is also part of the desktop editions so it can be used as a workstation messaging system</li>
+<li>If you have existing T-SQL skills they can be leveraged as all the code to read and write messages is done in SQL</li>
+<li>It is blindingly fast</li>
+</ul>
+
+<p>It is a vastly under-hyped part of SQL Server and well worth a look.</p>
+",3893,Munro,,,,2008-09-02T08:20:54.087,,,,0,,CC BY-SA 2.5,13485,,
+39019,2,,2008-09-02T08:23:49.290,12,,"<p>One method is to override the ID's manually:</p>
+
+<pre><code>public override string UniqueID
+{
+  get { return this.ID; }
+}
+public override string ClientID
+{
+  get { return this.ID; }
+}
+</code></pre>
+
+<p><a href=""http://www.west-wind.com/WebLog/posts/4605.aspx"" rel=""nofollow noreferrer"">Rick Strahl wrote a blog post</a> with some more information on that approach.</p>
+",5,Jon Galloway,,,,2008-09-02T08:23:49.290,,,,0,,CC BY-SA 2.5,38998,,
+39021,2,,2008-09-02T08:26:49.407,1,,"<blockquote>
+  <p>@Tom (rephrased) I had to remove the trailing $ for it to work</p>
+</blockquote>
+
+<p>Removing the $ means that the line may end with something else (e.g. the following will be accepted)</p>
+
+<pre><code>$GPRMC,005727.000,A,3751.9418,S,14502.2569,E,0.00,339.17,210808,,,A*76xxx
+</code></pre>
+
+<blockquote>
+  <p>@Tom And can I combine the last two greps?</p>
+</blockquote>
+
+<pre><code>grep -Ev ""ADVER|ADPMB""
+</code></pre>
+",3848,Motti,,,,2008-09-02T08:26:49.407,,,,0,,CC BY-SA 2.5,36742,,

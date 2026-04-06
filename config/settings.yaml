@@ -1,0 +1,18 @@
+ml:
+  anomaly_detection: true
+  auto_recovery: true
+  schema_drift_detection: true
+monitoring:
+  alert_threshold: 0.85
+  enable_metrics: true
+  log_level: INFO
+pipeline:
+  batch_size: 1000
+  enable_self_healing: true
+  max_retries: 3
+  timeout_seconds: 300
+project:
+  created: '2025-08-14T09:20:38.566218'
+  environment: development
+  name: Self-Healing ETL Pipeline
+  version: 1.0.0

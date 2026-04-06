@@ -1,0 +1,26 @@
+site_name: Self-Healing ETL
+site_description: AI-Driven Self-Healing ETL Pipelines for Scalable Data Processing
+site_author: Praneet Patnaik
+theme:
+  name: material
+  logo: assets/logo.png
+  favicon: assets/favicon.ico
+  palette:
+    primary: blue
+    accent: indigo
+nav:
+  - Home: index.md
+  - System Architecture: architecture.md
+  - Self-Healing Pipeline: pipeline_self_healing.md
+  - Compliance & Security: compliance_security.md
+  - Explainability (XAI): explainability_xai.md
+  - References: bibliography.md
+
+markdown_extensions:
+  - admonition
+  - codehilite
+  - toc:
+      permalink: true
+
+repo_url: https://github.com/Praneet420/self-healing-etl
+repo_name: GitHub

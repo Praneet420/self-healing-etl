@@ -1,0 +1,85 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+etl_env/
+etl_venv_310/
+env/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Node (diagram build under docs/diagrams)
+node_modules/
+
+# IDE / local agent settings
+.idea/
+.vscode/
+.claude/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project-local scratch (regenerate as needed)
+debug.log
+*.log
+logs/
+evaluation/artifacts/pip_freeze_snapshot.txt
+
+# Large local dataset dumps (re-fetch with data/ scripts if needed)
+data/temp_extract/
+data/raw/stackoverflow.com-Posts/
+data/raw/*.7z
+data/raw/GeneratedLabelledFlows/
+data/raw/MachineLearningCVE/
+data/processed/Posts_partial.xml
+data/processed/anomaly_tabular.csv
+data/processed/anomaly_timeseries.csv
+
+# NYC TLC dumps (download via data/api_fetchers/fetch_nyc_taxi.py)
+data/raw/yellow_tripdata_*.csv.gz
+
+# Jupyter
+.ipynb_checkpoints/
+
+# MLflow / local experiment tracking (demos use file://.../mlruns)
+mlruns/
+mlflow.db
+
+# Runtime SQLite created by deploy / init / Optuna (do not commit local DBs)
+etl_database.sqlite
+ml/**/optuna_*.db

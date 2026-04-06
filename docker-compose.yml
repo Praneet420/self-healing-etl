@@ -1,0 +1,277 @@
+# Docker Compose for AI-Driven Self-Healing ETL Pipeline
+# Enterprise-grade multi-service deployment
+
+version: '3.8'
+
+services:
+  # Main ETL Application
+  etl-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: self-healing-etl
+    hostname: etl-main
+    restart: unless-stopped
+    environment:
+      - ENVIRONMENT=production
+      - LOG_LEVEL=INFO
+      - WORKERS=4
+      - MAX_WORKERS=8
+      - DATABASE_URL=postgresql://etl_user:etl_password@postgres:5432/etl_db
+      - REDIS_URL=redis://redis:6379/0
+      - PROMETHEUS_PORT=8000
+      - DASHBOARD_PORT=8501
+      - API_PORT=8080
+    ports:
+      - "8501:8501"  # Streamlit Dashboard
+      - "8080:8080"  # FastAPI
+      - "8000:8000"  # Prometheus Metrics
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./exports:/app/exports
+      - ./backups:/app/backups
+    depends_on:
+      - postgres
+      - redis
+      - jaeger
+    networks:
+      - etl-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: etl-postgres
+    hostname: etl-db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=etl_user
+      - POSTGRES_PASSWORD=etl_password
+      - POSTGRES_DB=etl_db
+      - POSTGRES_INITDB_ARGS=--encoding=UTF-8 --lc-collate=C --lc-ctype=C
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - etl-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etl_user -d etl_db"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: etl-redis
+    hostname: etl-cache
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass redis_password
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - etl-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # MLflow Tracking Server
+  mlflow:
+    image: python:3.10-slim
+    container_name: etl-mlflow
+    hostname: etl-mlflow
+    restart: unless-stopped
+    working_dir: /mlflow
+    command: >
+      sh -c "
+        pip install mlflow psycopg2-binary &&
+        mlflow server 
+          --backend-store-uri postgresql://etl_user:etl_password@postgres:5432/etl_db
+          --default-artifact-root /mlflow/artifacts
+          --host 0.0.0.0
+          --port 5000
+          --workers 2
+      "
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_artifacts:/mlflow/artifacts
+    depends_on:
+      - postgres
+    networks:
+      - etl-network
+    environment:
+      - MLFLOW_TRACKING_URI=http://localhost:5000
+
+  # Jaeger for Distributed Tracing
+  jaeger:
+    image: jaegertracing/all-in-one:1.45
+    container_name: etl-jaeger
+    hostname: etl-tracing
+    restart: unless-stopped
+    ports:
+      - "16686:16686"  # Jaeger UI
+      - "14268:14268"  # HTTP
+      - "6831:6831/udp"  # UDP
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    networks:
+      - etl-network
+
+  # Prometheus Monitoring
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: etl-prometheus
+    hostname: etl-monitoring
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=15d'
+      - '--web.enable-lifecycle'
+      - '--web.enable-admin-api'
+    networks:
+      - etl-network
+
+  # Grafana Dashboards
+  grafana:
+    image: grafana/grafana:latest
+    container_name: etl-grafana
+    hostname: etl-dashboards
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin_password
+      - GF_INSTALL_PLUGINS=grafana-piechart-panel
+    depends_on:
+      - prometheus
+    networks:
+      - etl-network
+
+  # Nginx Load Balancer and Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: etl-nginx
+    hostname: etl-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl
+    depends_on:
+      - etl-app
+    networks:
+      - etl-network
+
+  # Elasticsearch for Log Aggregation
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.8.0
+    container_name: etl-elasticsearch
+    hostname: etl-search
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+      - xpack.security.enabled=false
+      - xpack.security.http.ssl.enabled=false
+      - xpack.security.transport.ssl.enabled=false
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    networks:
+      - etl-network
+
+  # Kibana for Log Visualization
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.8.0
+    container_name: etl-kibana
+    hostname: etl-logs
+    restart: unless-stopped
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - XPACK_SECURITY_ENABLED=false
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+    networks:
+      - etl-network
+
+  # Backup Service
+  backup:
+    image: postgres:15-alpine
+    container_name: etl-backup
+    hostname: etl-backup
+    restart: "no"
+    profiles:
+      - backup
+    environment:
+      - PGPASSWORD=etl_password
+    volumes:
+      - ./backups:/backups
+      - postgres_data:/source_data:ro
+    command: >
+      sh -c "
+        echo 'Starting backup process...'
+        pg_dump -h postgres -U etl_user -d etl_db > /backups/etl_backup_$(date +%Y%m%d_%H%M%S).sql
+        echo 'Database backup completed'
+        tar -czf /backups/data_backup_$(date +%Y%m%d_%H%M%S).tar.gz -C /source_data .
+        echo 'Data backup completed'
+      "
+    depends_on:
+      - postgres
+    networks:
+      - etl-network
+
+# Named volumes for data persistence
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  mlflow_artifacts:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+  elasticsearch_data:
+    driver: local
+
+# Network configuration
+networks:
+  etl-network:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.20.0.0/16

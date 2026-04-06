@@ -1,0 +1,44 @@
+openapi: 3.0.0
+info:
+  title: Self-Healing ETL Serving API
+  version: "1.0"
+  description: |
+    FastAPI endpoints for prediction and analysis.
+    Includes token protection and model fallback.
+
+paths:
+  /predict:
+    post:
+      summary: Predict anomaly or drift using plugin model
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    type: array
+                    items: { type: number }
+      responses:
+        '200':
+          description: Prediction successful
+        '403':
+          description: Unauthorized
+  /review:
+    post:
+      summary: Run academic paragraph reviewer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+      responses:
+        '200':
+          description: Review returned
+        '503':
+          description: Reviewer disabled

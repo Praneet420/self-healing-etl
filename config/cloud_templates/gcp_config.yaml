@@ -1,0 +1,10 @@
+# gcp_config.yaml
+# GCP-specific deployment variables
+
+gcp:
+  region: "europe-west3"
+  pubsub_topic: "etl-topic"
+  bigquery_dataset: "etl_pipeline_data"
+  vertex_ai_enabled: false
+  service_account_key: "gcp_service_account.json"
+  vault_secret_path: "secret/gcp/etl"

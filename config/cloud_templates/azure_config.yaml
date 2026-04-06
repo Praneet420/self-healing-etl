@@ -1,0 +1,10 @@
+# azure_config.yaml
+# Azure-specific deployment configuration
+
+azure:
+  region: "westeurope"
+  event_hub: "etl-stream"
+  synapse_workspace: "etl_synapse_workspace"
+  storage_account: "selfhealingetl"
+  vault_secret_path: "secret/azure/etl"
+  azure_function_hooks: false

@@ -1,0 +1,46 @@
+# modules.yaml
+# Toggleable pipeline features
+
+modules:
+  ingestion:
+    kafka: true
+    nifi: true
+
+  schema_drift_detection:
+    enabled: true
+    method: "hybrid"  # options: llm | rule | hybrid
+    model: "CodeT5"
+
+  anomaly_detection:
+    enabled: true
+    method: "ensemble"  # options: time_series | tabular | ensemble
+
+  rl_scheduler:
+    enabled: true
+    method: "PPO"
+    retrain_on_failure: true
+
+  compliance:
+    opa_enabled: true
+    vault_enabled: true
+    pii_masking: true
+
+  dashboard:
+    live_dashboard: true
+    explainability_ui: true
+
+  multi_agent:
+    enabled: true
+    orchestrator: "LangGraph"
+    memory_passing: true
+
+  api:
+    enabled: true
+    auth_token_enabled: true
+    openapi_docs: true
+
+  writer_ai:
+    enabled: true
+    rl_adaptive: true
+    grammar: true
+    formatting: true

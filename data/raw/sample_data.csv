@@ -1,0 +1,11 @@
+timestamp,user_id,transaction_id,amount,status,category,risk_score
+2024-01-01 10:00:00,1001,TX001,150.50,completed,purchase,0.2
+2024-01-01 10:05:00,1002,TX002,75.25,completed,purchase,0.1
+2024-01-01 10:10:00,1003,TX003,500.00,pending,transfer,0.5
+2024-01-01 10:15:00,1004,TX004,25.75,completed,purchase,0.1
+2024-01-01 10:20:00,1005,TX005,1000.00,flagged,transfer,0.9
+2024-01-01 10:25:00,1006,TX006,80.00,completed,purchase,0.2
+2024-01-01 10:30:00,1007,TX007,350.50,completed,transfer,0.3
+2024-01-01 10:35:00,1008,TX008,45.00,completed,purchase,0.1
+2024-01-01 10:40:00,1009,TX009,200.00,pending,transfer,0.4
+2024-01-01 10:45:00,1010,TX010,90.25,completed,purchase,0.2

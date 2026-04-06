@@ -1,0 +1,11 @@
+# Minimal Prometheus config for local docker-compose (infrastructure/docker-compose.yaml).
+# Extend with scrape jobs for your ETL workers and exporters as you wire them.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

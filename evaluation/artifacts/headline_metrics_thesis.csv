@@ -1,0 +1,8 @@
+metric,value_or_range,comparison,notes
+throughput_improvement_vs_airflow,48.5%,vs Apache Airflow,Headline result; statistical significance for throughput and ARS per abstract
+throughput_improvement_vs_nifi,22% to 28%,vs Apache NiFi,Range as reported in abstract
+mttr_reduction_vs_airflow,40%,vs Apache Airflow,Not statistically significant vs NiFi for MTTR per abstract
+ars_improvement_mean_across_faults,74%,fault scenarios,Average improvement in recovery availability (ARS)
+detection_f1_module_level,0.73,module-level detector,Reported separately from system-level outcomes in thesis
+detection_precision_module_level,0.98,module-level detector,Reported separately from system-level outcomes in thesis
+significance_throughput_ars,p < 0.01,vs baselines,Per abstract; confidence intervals in thesis results chapter

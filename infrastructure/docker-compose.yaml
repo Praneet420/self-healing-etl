@@ -1,0 +1,37 @@
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    container_name: mlflow
+    ports: ["5000:5000"]
+    command: >
+      mlflow server --host 0.0.0.0
+        --backend-store-uri sqlite:///mlflow.db
+        --default-artifact-root /mlflow/artifacts
+    volumes:
+      - ./mlflow-artifacts:/mlflow/artifacts
+
+  opa:
+    image: openpolicyagent/opa:0.63.0          # ← fixed tag
+    container_name: opa
+    ports: ["8181:8181"]
+    command: ["run", "--server", "--addr", "0.0.0.0:8181", "/policies"]
+    volumes:
+      - ../policies:/policies:ro               # path relative to compose file
+
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: prometheus
+    depends_on: [opa]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus:/etc/prometheus          # ← folder-to-folder bind-mount
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:10.4.2
+    container_name: grafana
+    depends_on: [prometheus]
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    ports: ["3001:3000"]

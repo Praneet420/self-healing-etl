@@ -1,0 +1,11 @@
+# aws_config.yaml
+# AWS-specific deployment variables
+
+aws:
+  region: "eu-central-1"
+  s3_bucket: "self-healing-etl-storage"
+  glue_enabled: false
+  lambda_notification: false
+  kinesis_stream: "etl-kinesis-input"
+  iam_role: "ETLExecutionRole"
+  vault_secret_path: "secret/aws/etl"

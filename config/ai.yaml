@@ -1,0 +1,35 @@
+# ai_writer.yaml
+# Controls for academic writing tooling
+
+writer_ai:
+  enabled: true
+  default_tone: "formal"
+  style_profile: "academic"
+  reinforcement_learning:
+    enable_rl_style_tuning: true
+    rl_agent: "user_style_rl_agent"
+    feedback_memory: "./thesis_writer_ai/learning_logs/style_feedback.json"
+
+  citation:
+    auto_format_bibtex: true
+    doi_lookup_enabled: true
+    bib_file: "./docgen/thesis_template/bibliography.bib"
+
+  summarizer:
+    agent: "auto_summarizer"
+    use_context_window: true
+    highlight_important_terms: true
+
+  glossary:
+    generate_on_export: true
+    source_dirs:
+      - "./documents/thesis_drafts/"
+      - "./academic_tools/"
+
+  export:
+    enabled: true
+    formats: ["pdf", "tex"]
+    output_dir: "./doc_output/generated/"
+    include_figures: true
+    include_charts: true
+    include_explainers: true
